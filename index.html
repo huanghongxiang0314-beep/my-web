@@ -3,10 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KD 部门月度综合管理看板 - 2026年10月</title>
-
-<!-- 不蒜子PV/UV点击量统计脚本 -->
-<script defer src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"></script>
+<title>KD 部门月度综合管理看板 - 2026年11月</title>
 
 <style>
   /* 使用本机系统字体，避免首屏等待远程字体服务 */
@@ -59,12 +56,12 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    border-bottom: 1px solid rgba(203,213,225,0.25);
+    border-bottom: 2px solid rgba(203,213,225,0.45);
   }
   .nav-header-inner {
-    max-width: 1440px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 12px 40px;
+    padding: 14px 48px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -73,29 +70,31 @@
   }
   .brand { display: flex; align-items: center; gap: 14px; }
   .brand-logo {
-    width: 48px; height: 34px;
+    width: 56px; height: 38px;
     background: var(--navy-light);
     border: 1px solid rgba(203,213,225,0.35);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 12px; letter-spacing: 0.06em; color: #F8FAFC;
+    font-weight: 700; font-size: 16px; letter-spacing: 0.08em; color: #F8FAFC;
     flex-shrink: 0;
   }
-  .brand-title { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: #F8FAFC; line-height: 1.3; }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; color: #F8FAFC; line-height: 1.3; }
   .brand-sub { font-size: 11px; color: #94A3B8; letter-spacing: 0.03em; margin-top: 2px; }
-  .nav-header-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; font-size: 11.5px; color: #CBD5E1; }
+  .nav-header-meta { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 5px; font-size: 11.5px; color: #CBD5E1; }
   .nav-header-meta .meta-row { font-variant-numeric: tabular-nums; }
-  .nav-header-meta .pv-uv-box { display: flex; gap: 12px; align-items: center; }
-  .nav-header-meta .pv-uv-box span { background: var(--navy-light); border: 1px solid rgba(203,213,225,0.3); padding: 1px 7px; font-weight: 600; color: #E2E8F0; font-variant-numeric: tabular-nums; }
+
 
   /* 顶级选项卡导航 (参考样式：浅灰底 + 2px 下边框高亮) */
   .main-nav {
     background: #F8FAFC;
-    padding: 0 40px;
+    padding: 0 48px;
     display: flex;
     border-bottom: 1px solid var(--border);
+    max-width: 1400px;
+    margin: 0 auto;
   }
   .nav-item {
-    padding: 12px 22px;
+    padding: 12px 0 12px 0;
+    margin-right: 22px;
     color: #64748B;
     font-size: 11.5px;
     font-weight: 600;
@@ -106,6 +105,7 @@
     letter-spacing: 0.04em;
   }
   .nav-item:hover { color: var(--navy); }
+  .nav-item:focus-visible { outline: 2px solid var(--navy); outline-offset: -4px; }
   .nav-item.active {
     color: var(--navy);
     border-bottom-color: var(--navy);
@@ -119,7 +119,6 @@
     padding: 36px 48px 56px;
     border-left: 1px solid var(--border);
     border-right: 1px solid var(--border);
-    min-height: 100vh;
   }
 
   /* Tab 页面切换（两阶段过渡 + 区块错落 + 行级飞入） */
@@ -164,16 +163,7 @@
   .score-segm { overflow: hidden; white-space: nowrap; }
   /* 搜索过滤时禁用行与柱的动画，保持即时刷新不闪烁 */
   #scoreRows.no-anim .score-row,
-  #scoreRows.no-anim .score-bar { animation: none !important; }
-
-  /* 差额排序开关 */
-  .sort-btn {
-    border: 1px solid var(--border); background: #FFF; color: var(--muted);
-    font-size: 11px; font-weight: 600; padding: 5px 12px; cursor: pointer;
-    transition: all 0.15s; font-variant-numeric: tabular-nums;
-  }
-  .sort-btn:hover { background: var(--bg-soft); }
-  .sort-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  #scoreRows.no-anim .score-bullet { animation: none !important; }
 
   /* 节点对比模式 */
   .cmp { font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 4px; }
@@ -204,39 +194,94 @@
   /* 过滤控制栏 & 搜索框 */
   .controls-bar {
     display: flex;
-    gap: 20px;
-    align-items: center;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 10px;
     margin-bottom: 20px;
     background: transparent;
-    padding: 0 0 16px;
+    padding: 0 0 14px;
     border-bottom: 1px solid var(--border);
   }
   .filter-group { display: flex; align-items: center; gap: 8px; }
-  .filter-label { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
-  .seg-btn-group { display: flex; border: 1px solid var(--border); background: #FFF; }
+  .filter-label {
+    font-size: 11px; font-weight: 600; color: #64748B;
+    letter-spacing: 0.06em; white-space: nowrap;
+  }
+  /* 分段选择器：全区统一 30px 高，选中项实心深蓝 */
+  .seg-btn-group { display: flex; border: 1px solid #CBD5E1; background: #FFF; }
   .seg-btn-group button {
-    padding: 6px 16px; border: 0; border-right: 1px solid var(--border);
-    background: #FFF; color: var(--muted); font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all 0.15s;
+    height: 30px; padding: 0 16px; border: 0; border-right: 1px solid #E2E8F0;
+    background: #FFF; color: #475569; font-size: 11.5px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; flex: 0 0 auto; transition: background 0.15s, color 0.15s;
   }
   .seg-btn-group button:last-child { border-right: 0; }
-  .seg-btn-group button:hover { background: var(--bg-soft); }
-  .seg-btn-group button.active { background: var(--navy); color: #FFF; }
+  .seg-btn-group button:hover { background: #F1F5F9; }
+  .seg-btn-group button.active { background: var(--navy); color: #FFF; font-weight: 600; }
+  .seg-btn-group button.active:hover { background: var(--navy); }
+
+  /* ===== 积分页筛选面板：两行共用一套网格，控制左右对齐 ===== */
+  .controls-bar.filter-panel {
+    display: block;
+    gap: 0;
+    padding: 0 20px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: 348px minmax(0, 1fr) 220px;
+    align-items: center;
+    min-height: 52px;
+  }
+  .filter-row + .filter-row { border-top: 1px solid #E9EEF4; }
+  .filter-cell { display: flex; align-items: center; gap: 10px; }
+  .filter-panel .filter-label { flex: 0 0 52px; width: 52px; text-align: right; }
+  .filter-cell.center { justify-self: stretch; justify-content: center; gap: 10px; min-width: 0; }
+  /* 节点增多时（如按月累积）节点组在自身范围内横向滚动，不挤压右侧目标线 */
+  .filter-panel #scoreNodeGroup { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+  .filter-cell.end { justify-self: stretch; justify-content: flex-end; }
+  /* 同一组内的分段按钮等宽（以最长项为准） */
+  .filter-panel .seg-btn-group { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  /* 上下两个两格分段组同宽同格（贴合、等宽、等高） */
+  .filter-panel #scoreViewGroup button { padding: 0 14px; }
+  .filter-panel #scoreNodeGroup,
+  .filter-panel #scoreViewGroup { width: 208px; }
+  /* 左列两组总宽一致：两行的分段控件右边缘落在同一条竖线上 */
+  .filter-panel .filter-cell:first-child .seg-btn-group { width: 248px; }
+
+  /* 年度目标线：与图表目标线呼应的竖标 + 结构化数值 */
+  .target-ref { width: 100%; display: flex; align-items: center; justify-content: flex-end; gap: 7px; }
+  .target-tick { width: 3px; height: 15px; background: var(--navy); flex: 0 0 3px; }
+  .target-ref-k { font-size: 10.5px; font-weight: 600; color: #64748B; letter-spacing: 0.06em; }
+  .target-ref-v {
+    display: flex; align-items: baseline; gap: 4px;
+    font-size: 12px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums;
+  }
+  .target-ref-v em { font-style: normal; font-size: 9.5px; font-weight: 600; color: #64748B; letter-spacing: 0.05em; }
+  .target-ref-sep { width: 1px; height: 11px; background: #CBD5E1; margin: 0 3px; }
 
   /* 搜索框组件 */
-  .search-input {
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    font-size: 11.5px;
-    outline: none;
-    width: 200px;
-    background: #FFF;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-    transition: border-color 0.2s;
+  .search-box { position: relative; display: flex; align-items: center; width: 220px; }
+  .search-box .search-icon {
+    position: absolute; left: 10px; width: 13px; height: 13px;
+    stroke: #94A3B8; fill: none; pointer-events: none;
   }
-  .search-input::placeholder { color: #94A3B8; }
-  .search-input:focus { border-color: var(--navy); }
+  .search-box .search-input {
+    width: 100%; height: 32px; padding: 0 10px 0 29px;
+    border: 1px solid #CBD5E1; background: #FFF; color: var(--ink);
+    font-family: inherit; font-size: 11.5px; outline: none;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-box .search-input::placeholder { color: #7C8AA0; }
+  .search-box .search-input:focus { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(15,23,42,0.07); }
+  .search-input { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 1180px) {
+    .controls-bar.filter-panel { padding: 10px 16px; }
+    .filter-row { display: flex; flex-wrap: wrap; min-height: 0; gap: 12px 24px; padding: 6px 0; }
+    .filter-cell.center { gap: 24px; }
+    .filter-cell.end { margin-left: auto; }
+  }
 
   /* KPI 指标卡 */
   .summary-grid {
@@ -249,14 +294,14 @@
   }
   .metric-card {
     background: #FFF;
-    padding: 18px 20px;
+    padding: 12px 16px;
     border-right: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
   .metric-card:last-child { border-right: 0; }
   .metric-card .k { font-size: 10.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.03em; }
-  .metric-card .v { font-size: 20px; font-weight: 700; color: var(--navy); margin-top: 6px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-  .metric-card .s { font-size: 10.5px; color: #64748B; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .metric-card .v { font-size: 18px; font-weight: 700; color: var(--navy); margin-top: 4px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .metric-card .s { margin-top: 2px; font-size: 10px; font-weight: 600; color: #64748B; letter-spacing: 0.02em; }
 
   /* 状态标识 */
   .status-tag {
@@ -271,45 +316,52 @@
   .chart-container { border: 1px solid var(--border); background: #FFF; overflow-x: auto; }
   .chart-inner { min-width: 1020px; }
   
-  /* 积分柱状图样式（第一页参照，等宽数字+细分割线） */
-  .axis-score { display: grid; grid-template-columns: 130px 270px 1fr 100px; height: 42px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted); background: #EEF2F6; }
+  /* 积分图：bullet（总分条 + 目标线 + 独立数值列），数字统一等宽 */
+  .axis-score { display: grid; grid-template-columns: 130px 260px minmax(0,1fr) 84px 96px; height: 42px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted); background: #EEF2F6; }
   .axis-score > div { display: flex; align-items: center; }
-  .scale-score { position: relative; height: 100%; margin-right: 60px; }
+  .axis-score .axis-num { justify-content: flex-end; padding: 0 10px; }
+  .scale-score { position: relative; height: 100%; }
   .scale-score .tick { position: absolute; bottom: 3px; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
-  .score-row { display: grid; grid-template-columns: 130px 270px 1fr 100px; min-height: 48px; align-items: center; }
+  .score-row { display: grid; grid-template-columns: 130px 260px minmax(0,1fr) 84px 96px; min-height: 48px; align-items: center; }
   .score-row:nth-child(even) { background: #F8FAFC; }
   .score-row:hover { background: #F0F4F8; }
-  .score-row.miss { background: #FEF5F4; box-shadow: inset 3px 0 0 var(--bad); }
-  .score-row.miss:hover { background: #FCEAE8; }
-  .score-plot { position: relative; height: 20px; margin-right: 60px; background-image: linear-gradient(to right, rgba(15,23,42,0.06) 1px, transparent 1px); background-size: 20% 100%; }
-  .score-targetline { position: absolute; top: 0; bottom: 0; width: 1px; background: #D7DEE7; z-index: 1; pointer-events: none; }
-  .score-targetline-label { position: absolute; top: 3px; transform: translateX(-50%); padding: 0 3px; background: #EEF2F6; color: #64748B; font-size: 9px; line-height: 1.2; white-space: nowrap; z-index: 2; pointer-events: none; }
+  .score-row.miss { box-shadow: inset 3px 0 0 var(--bad); }
+  .score-row.miss:hover { background: #FDF6F5; }
+  .score-model { padding: 6px 12px; font-size: 11.5px; }
+  .score-cat { font-size: 9.5px; color: #888; }
+  .score-config { padding: 6px 12px; font-size: 10.5px; color: #475569; }
+  .score-plot { position: relative; height: 22px; cursor: help; }
+  .score-track { position: absolute; left: 0; right: 0; top: 4px; height: 14px; background: #EDF1F5; }
+  .score-bullet { position: absolute; left: 0; top: 4px; height: 14px; width: var(--bar-w, 0); background: #2C5282; animation-name: barGrow; animation-duration: .6s; animation-timing-function: cubic-bezier(.22,.61,.36,1); animation-fill-mode: both; }
+  .score-deficit { position: absolute; top: 4px; height: 14px; background: rgba(185,28,28,0.14); }
+  .score-gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(15,23,42,0.06); z-index: 2; pointer-events: none; }
+  .score-targetline { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #64748B; z-index: 3; pointer-events: none; }
+  .score-targetline-label { position: absolute; top: 5px; transform: translateX(-50%); padding: 1px 6px; background: #FFF; border: 1px solid #CBD5E1; color: #334155; font-size: 9.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; z-index: 5; pointer-events: none; }
+  .score-total { padding: 6px 10px; text-align: right; font-size: 11px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .score-gap { padding: 6px 10px; text-align: right; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .score-gap.pos { color: var(--green); }
+  .score-gap.neg { color: var(--bad); }
   #scoreRows { position: relative; isolation: isolate; }
   #scoreRows .score-row { position: relative; z-index: 2; }
-  #scoreRows .score-targetline { z-index: 3; }
-  .score-total-label { position:absolute; top:2px; font-size:10px; font-weight:700; white-space:nowrap; z-index:3; }
-  .score-total-label.outside { transform:translateX(6px); color:var(--ink); }
-  .score-total-label.inside { transform:translateX(-100%); padding-right:5px; color:#FFF; }
-  .score-bar { position: absolute; left: 0; top: 0; height: 20px; display: flex; }
-  .score-segm { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600; color: #FFF; font-variant-numeric: tabular-nums; }
-  .score-segm.rd { background: var(--rd); }
-  .score-segm.line { background: var(--line); }
-  .score-segm.parts { background: var(--parts); }
+  .legend-hint { margin-left: auto; color: #64748B; font-size: 10px; }
 
   /* 原版 KD 项目里程碑甘特图样式（优化间距防止文字与节点重叠） */
   .axis-gantt { display: grid; grid-template-columns: 150px 96px 1fr 72px; height: 44px; border-bottom: 1px solid var(--border); font-size: 10px; color: var(--muted); background: #EEF2F6; }
   .axis-gantt > div { display: flex; align-items: flex-end; }
   .scale-gantt { position: relative; height: 100%; margin: 0 32px 0 20px; } /* 右侧加大间距防止 OKTB 重叠 */
   .scale-gantt .tick { position: absolute; bottom: 8px; transform: translateX(-50%); text-align: center; line-height: 1.15; z-index: 5; white-space: nowrap; }
-  .scale-gantt .tick b { display: block; font-size: 10px; color: var(--navy); font-weight: 600; }
-  .scale-gantt .tick span { display: block; font-size: 9px; color: #8A918E; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .scale-gantt .tick b { display: block; font-size: 10px; color: #64748B; font-weight: 600; }
+  .scale-gantt .tick span { display: block; font-size: 9px; color: #94A3B8; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .scale-gantt .tick.key b { color: var(--navy); font-weight: 800; }
+  .scale-gantt .tick.key span { color: #475569; font-weight: 600; }
 
   .gantt-row { display: grid; grid-template-columns: 150px 96px 1fr 72px; min-height: 50px; align-items: center; }
   .gantt-row:nth-child(even) { background: #F8FAFC; }
   .gantt-row:hover { background: #F0F4F8; }
   .gantt-plot { position: relative; height: 48px; margin: 0 32px 0 20px; background-image: linear-gradient(to right, rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.03) 1px, transparent 1px); background-size: 10% 100%, 100% 100%; }
   
-  .milestone-line { position: absolute; top: 10px; bottom: 10px; width: 1px; border-left: 1px dashed rgba(15,23,42,0.3); z-index: 1; pointer-events: none; }
+  .milestone-line { position: absolute; top: 10px; bottom: 10px; width: 1px; border-left: 1px dotted #DCE3EB; z-index: 1; pointer-events: none; }
+  .milestone-line.key { top: 0; bottom: 0; border-left: 1px dashed #8FA0B3; z-index: 3; }
   .gantt-track { position: absolute; left: 0; right: 0; top: 14px; height: 20px; background: var(--bg-soft); }
   .gantt-bar { position: absolute; left: 0; top: 14px; height: 20px; background: var(--teal); z-index: 2; }
   .gantt-dot { display: none; }
@@ -332,16 +384,22 @@
 
   /* 第五板块布局 */
   .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 16px; border: 1px solid var(--border); }
-  .matrix-card { padding: 20px 22px; border-bottom: 1px solid var(--border); background: #FFF; }
-  .matrix-card:nth-child(even) { border-left: 1px solid var(--border); }
-  .matrix-card.high-high { background: #FDF8F8; }
-  .matrix-card.high-mid { background: #FDFBF3; }
-  .matrix-card .matrix-tag {
-    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; display: inline-block; margin-bottom: 10px;
-    border: 1px solid var(--border); color: var(--navy);
-  }
-  .high-high .matrix-tag { background: #FBEAEA; border-color: #EFC3C3; color: #932626; }
-  .high-mid .matrix-tag { background: #F8F1DC; border-color: #E5D5A6; color: #7A5B12; }
+  /* 待高管决策事项：一条一行，直接罗列 */
+  .decision-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--navy); padding-bottom: 6px; }
+  .decision-head > span:first-child { font-size: 12.5px; font-weight: 800; color: var(--navy); letter-spacing: 0.02em; }
+  .decision-count { font-size: 10.5px; font-weight: 600; color: #64748B; letter-spacing: 0.04em; }
+  .decision-list { display: flex; flex-direction: column; }
+  .decision-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 15px 10px 15px 0; border-bottom: 1px solid #E9EEF4; }
+  .decision-item:last-child { border-bottom: 0; }
+  .decision-item:hover { background: #F8FAFC; }
+  .decision-no { font-size: 15px; font-weight: 700; color: #94A3B8; font-variant-numeric: tabular-nums; line-height: 1.45; text-align: right; }
+  .decision-main { min-width: 0; }
+  .decision-title-row { display: flex; align-items: baseline; gap: 12px; }
+  .decision-title { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+  .decision-owner { margin-left: auto; font-size: 10.5px; color: #64748B; white-space: nowrap; }
+  .decision-desc { margin-top: 4px; font-size: 11.5px; color: #475569; line-height: 1.65; }
+  .decision-advice { margin-top: 7px; font-size: 11.5px; color: var(--navy); line-height: 1.7; }
+  .decision-advice .k { display: inline-block; margin-right: 7px; padding: 0 5px; border: 1px solid #CBD5E1; color: #64748B; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; }
 
   .bullet-list { list-style: none; font-size: 11.5px; padding: 0; margin: 0; }
   .bullet-list li { margin-bottom: 12px; padding-left: 18px; position: relative; line-height: 1.7; }
@@ -357,15 +415,18 @@
   #tab-project .gantt-track { background: #E9EFF5; }
   #tab-special .gantt-track { background: #E9F4F6; }
   #tab-project .gantt-bar { background: #2C5282; }
+  #tab-project .gantt-bar.done { background: #C7D3DF; }
   #tab-special .gantt-bar { background: #008397; }
 
   /* 里程碑竖线随各页主色调（低饱和淡线） */
-  #tab-project .milestone-line { border-left-color: rgba(44, 82, 130, 0.4); }
-  #tab-special .milestone-line { border-left-color: rgba(0, 131, 151, 0.4); }
+  #tab-project .milestone-line.key { border-left-color: #7C8FA6; }
+  #tab-special .milestone-line.key { border-left-color: #7C8FA6; }
 
   /* 进度数值: 与第一页一致，宽柱白字居中；窄柱放柱右侧 */
   .gantt-val { position: absolute; transform: none; background: transparent; padding: 0; }
   .gantt-val.in-bar { left: 0; top: 0; width: 100%; height: 20px; line-height: 20px; text-align: center; color: #FFF; font-weight: 600; white-space: nowrap; font-size: 9.5px; font-variant-numeric: tabular-nums; }
+  .gantt-val.in-bar.done { color: #334155; }
+  .done-check { display: inline-block; margin-right: 6px; color: var(--green); font-weight: 700; }
   .gantt-val.out-bar { top: 14px; height: 20px; line-height: 20px; background: #FFF; border: 1px solid var(--border); color: var(--navy); padding: 0 4px; font-size: 9px; font-variant-numeric: tabular-nums; }
 
 
@@ -400,65 +461,79 @@
       </div>
     </div>
     <div class="nav-header-meta">
-      <div class="meta-row">数据更新时间：2026年10月 ｜ 归口部门：KD推进科</div>
-      <div class="pv-uv-box">
-        PV点击量: <span id="busuanzi_page_pv">--</span> | UV访客数: <span id="busuanzi_site_uv">--</span>
-      </div>
+      <div class="meta-row">数据更新时间：2026年11月 ｜ 归口部门：KD推进科</div>
+
     </div>
   </div>
 </header>
 
-<nav class="main-nav">
-  <div class="nav-item active" onclick="switchTab('tab-score')">一、积分进展</div>
-  <div class="nav-item" onclick="switchTab('tab-project')">二、项目进展</div>
-  <div class="nav-item" onclick="switchTab('tab-special')">三、专项进展</div>
-  <div class="nav-item" onclick="switchTab('tab-policy')">四、政策速递</div>
-  <div class="nav-item" onclick="switchTab('tab-exec')">五、待决策/亮点/下月重点</div>
+<nav class="main-nav" role="tablist" aria-label="报告章节">
+  <div class="nav-item active" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-score" onclick="switchTab('tab-score')" onkeydown="navKey(event, 'tab-score')">一、积分进展</div>
+  <div class="nav-item" role="tab" tabindex="0" aria-selected="false" aria-controls="tab-project" onclick="switchTab('tab-project')" onkeydown="navKey(event, 'tab-project')">二、项目进展</div>
+  <div class="nav-item" role="tab" tabindex="0" aria-selected="false" aria-controls="tab-special" onclick="switchTab('tab-special')" onkeydown="navKey(event, 'tab-special')">三、专项进展</div>
+  <div class="nav-item" role="tab" tabindex="0" aria-selected="false" aria-controls="tab-policy" onclick="switchTab('tab-policy')" onkeydown="navKey(event, 'tab-policy')">四、政策速递</div>
+  <div class="nav-item" role="tab" tabindex="0" aria-selected="false" aria-controls="tab-exec" onclick="switchTab('tab-exec')" onkeydown="navKey(event, 'tab-exec')">五、待决策/亮点/下月重点</div>
 </nav>
 
 <div class="page-container">
 
   <!-- ==================== Tab 1: 积分进展 ==================== -->
-  <div id="tab-score" class="tab-content active">
+  <div id="tab-score" class="tab-content active" role="tabpanel" aria-label="一、积分进展">
     <section class="section-block">
       <div class="section-title">
         <span>一、各车型积分规划与目标缺口分析</span>
-        <span style="font-size:11px; font-weight:700; color:var(--navy);">年度目标线：ICE 2,567 分 | NEV 1,500 分</span>
       </div>
 
-      <div class="controls-bar">
-        <div class="filter-group">
-          <span class="filter-label">工厂:</span>
-          <div class="seg-btn-group" id="scoreFactoryGroup">
-            <button class="active" onclick="setScoreFactory('AGK')">AGK</button>
-            <button onclick="setScoreFactory('AGM')">AGM</button>
-            <button onclick="setScoreFactory('AGS')">AGS</button>
-            <button onclick="setScoreFactory('AGN')">AGN</button>
+      <div class="controls-bar filter-panel">
+        <div class="filter-row">
+          <div class="filter-cell">
+            <span class="filter-label">工厂</span>
+            <div class="seg-btn-group" id="scoreFactoryGroup">
+              <button class="active" onclick="setScoreFactory('AGK')">AGK</button>
+              <button onclick="setScoreFactory('AGM')">AGM</button>
+              <button onclick="setScoreFactory('AGS')">AGS</button>
+              <button onclick="setScoreFactory('AGN')">AGN</button>
+            </div>
+          </div>
+          <div class="filter-cell center">
+            <span class="filter-label">时间节点</span>
+            <div class="seg-btn-group" id="scoreNodeGroup"></div>
+          </div>
+          <div class="filter-cell end">
+            <div class="target-ref" title="年度目标线为图表中竖线的基准值">
+              <i class="target-tick"></i>
+              <span class="target-ref-k">年度目标线</span>
+              <span class="target-ref-v"><em>ICE</em>2,567</span>
+              <span class="target-ref-sep"></span>
+              <span class="target-ref-v"><em>NEV</em>1,500</span>
+            </div>
           </div>
         </div>
-        <div class="filter-group">
-          <span class="filter-label">时间节点:</span>
-          <div class="seg-btn-group" id="scoreNodeGroup"></div>
-        </div>
-        <div class="filter-group">
-          <span class="filter-label">目标差额:</span>
-          <div class="seg-btn-group" id="scoreGapGroup">
-            <button class="active" onclick="setGapFilter('all')">全部</button>
-            <button onclick="setGapFilter('miss')">仅未达标</button>
-            <button onclick="setGapFilter('big')">缺口≥100</button>
+        <div class="filter-row">
+          <div class="filter-cell">
+            <span class="filter-label">目标差额</span>
+            <div class="seg-btn-group" id="scoreGapGroup">
+              <button class="active" onclick="setGapFilter('all')">全部</button>
+              <button onclick="setGapFilter('miss')">仅未达标</button>
+              <button onclick="setGapFilter('big')">缺口≥100</button>
+            </div>
           </div>
-        </div>
-        <div class="filter-group">
-          <span class="filter-label">排序:</span>
-          <button class="sort-btn" id="scoreSortBtn" onclick="toggleScoreSort()">差额排序 ↓</button>
-        </div>
-        <div class="filter-group">
-          <span class="filter-label">节点对比:</span>
-          <button class="sort-btn" id="cmpToggleBtn" onclick="toggleCompare()">对比上一节点</button>
-        </div>
-        <div class="filter-group" style="margin-left:auto;">
-          <span class="filter-label">搜索过滤:</span>
-          <input type="text" id="scoreSearchInput" class="search-input" placeholder="搜索车型/代码/配置..." oninput="renderScore(false)">
+          <div class="filter-cell center">
+            <span class="filter-label">视图</span>
+            <div class="seg-btn-group" id="scoreViewGroup">
+              <button id="scoreSortBtn" onclick="toggleScoreSort()">差额排序</button>
+              <button id="cmpToggleBtn" onclick="toggleCompare()">对比上一节点</button>
+            </div>
+          </div>
+          <div class="filter-cell end">
+            <label class="search-box">
+              <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.2"></circle>
+                <line x1="10.2" y1="10.2" x2="13.6" y2="13.6" stroke-linecap="round"></line>
+              </svg>
+              <input type="text" id="scoreSearchInput" class="search-input" placeholder="搜索车型/代码/配置..." oninput="renderScore(false)">
+            </label>
+          </div>
         </div>
       </div>
 
@@ -466,10 +541,10 @@
 
       <div class="card" style="padding:0; overflow:hidden;">
         <div class="legend-bar">
-          <span class="legend-item"><i class="dot-box" style="background:var(--rd);"></i>研发积分</span>
-          <span class="legend-item"><i class="dot-box" style="background:var(--line);"></i>产线积分</span>
-          <span class="legend-item"><i class="dot-box" style="background:var(--parts);"></i>零部件积分</span>
-          <span class="legend-item"><i class="dot-box" style="width:2px; height:12px; background:var(--navy);"></i>目标线 (ICE 2567 / NEV 1500)</span>
+          <span class="legend-item"><i class="dot-box" style="background:#2C5282; width:16px; height:8px;"></i>总分</span>
+          <span class="legend-item"><i class="dot-box" style="width:1px; height:12px; border-left:1px dashed #64748B;"></i>目标线</span>
+          <span class="legend-item"><i class="dot-box" style="background:rgba(185,28,28,.22); border-left:3px solid var(--bad); width:14px; height:10px;"></i>未达标</span>
+          <span class="legend-hint">悬停条形可查看研发 / 产线 / 零部件构成与应对方案</span>
         </div>
         <div class="chart-container">
           <div class="chart-inner">
@@ -477,7 +552,8 @@
               <div style="padding:8px 12px; font-weight:700;">车型/类目</div>
               <div style="padding:8px 12px; font-weight:700;">配置详情</div>
               <div class="scale-score" id="scoreScale"></div>
-              <div style="padding:8px 8px; font-weight:700;">目标差额</div>
+              <div class="axis-num" style="font-weight:700;">总分</div>
+              <div class="axis-num" style="font-weight:700;">目标差额</div>
             </div>
             <div id="scoreRows"></div>
           </div>
@@ -487,7 +563,7 @@
   </div>
 
   <!-- ==================== Tab 2: 项目进展 ==================== -->
-  <div id="tab-project" class="tab-content">
+  <div id="tab-project" class="tab-content" role="tabpanel" aria-label="二、项目进展">
     <section class="section-block">
       <div class="section-title">
         <span>二、项目节点推进进度</span>
@@ -495,7 +571,7 @@
 
       <div class="controls-bar">
         <div class="filter-group">
-          <span class="filter-label">工厂:</span>
+          <span class="filter-label">工厂</span>
           <div class="seg-btn-group" id="projFactoryGroup">
             <button class="active" onclick="setProjFactory('ALL')">全部</button>
             <button onclick="setProjFactory('AGK')">AGK</button>
@@ -511,7 +587,8 @@
       <div class="card" style="padding:0; overflow:hidden;">
         <div class="legend-bar">
           <span class="legend-item"><i class="dot-box" style="background:#2C5282; width:16px;"></i>当前推进进度</span>
-          <span class="legend-item"><i class="dot-box" style="width:1px; height:12px; border-left:1px dashed rgba(44,82,130,0.6);"></i>关键里程碑关口 (KDP0-OKTB)</span>
+          <span class="legend-item"><i class="dot-box" style="width:1px; height:12px; border-left:1px dashed #7C8FA6;"></i>KDP5-2 / KDP8 关口</span>
+          <span class="legend-item"><i class="dot-box" style="width:1px; height:12px; border-left:1px dotted #C7D2DE;"></i>其他节点</span>
         </div>
         <div class="chart-container">
           <div class="chart-inner">
@@ -529,7 +606,7 @@
   </div>
 
   <!-- ==================== Tab 3: 专项进展 ==================== -->
-  <div id="tab-special" class="tab-content">
+  <div id="tab-special" class="tab-content" role="tabpanel" aria-label="三、专项进展">
     <section class="section-block">
       <div class="section-title">
         <span>三、核心专项推进节点与进度</span>
@@ -538,7 +615,8 @@
       <div class="card" style="padding:0; overflow:hidden;">
         <div class="legend-bar">
           <span class="legend-item"><i class="dot-box" style="background:#008397; width:16px;"></i>节点完成权重进度</span>
-          <span class="legend-item"><i class="dot-box" style="width:1px; height:12px; border-left:1px dashed rgba(0,131,151,0.6);"></i>里程碑关口</span>
+          <span class="legend-item"><i class="dot-box" style="width:1px; height:12px; border-left:1px dashed #7C8FA6;"></i>KDP5-2 / KDP8 关口</span>
+          <span class="legend-item"><i class="dot-box" style="width:1px; height:12px; border-left:1px dotted #C7D2DE;"></i>其他节点</span>
         </div>
         <div class="chart-container">
           <div class="chart-inner">
@@ -556,7 +634,7 @@
   </div>
 
   <!-- ==================== Tab 4: 政策速递 ==================== -->
-  <div id="tab-policy" class="tab-content">
+  <div id="tab-policy" class="tab-content" role="tabpanel" aria-label="四、政策速递">
     <section class="section-block">
       <div class="section-title">
         <span>四、政策速递</span>
@@ -564,129 +642,178 @@
 
       <div class="card">
         <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:14px; border-bottom:2px solid var(--navy); padding-bottom:6px;">
-          最新政策变化点与详细条款解析
+          一、719法案电子电器件修订案
         </div>
 
         <div class="policy-card">
-          <div class="policy-title">1. 研发积分政策调整</div>
-          <div class="policy-text">(1) 积分上限调整
-自 <span class="num-hl">2026年</span> 起，轻型乘用车研发积分上限由原来的1000分提高至 <span class="num-good">1500分</span>。
-自 <span class="num-hl">2027年</span> 起，积分上限根据企业研发投入金额确定：
-• 研发投入不超过 <span class="num-warn">7亿卢布</span> 的，积分上限为 K×1000分（系数K随投入变化，最高对应1000分）；
-• 研发投入超过 <span class="num-warn">7亿卢布</span> 时，上限为 <span class="num-good">1500分</span>。
-(2) 积分重算规则
-• 积分计算结果向下取整。各日历年度取得的积分，仍按原定有效期限到期。
-• 法案生效后，企业可以申请重新计算原有研发积分。重新计算后的积分仍保留原积分的有效截止日期。
-<strong>已发布</strong>（<span class="num-hl">2026年9月29日</span>）：AGS/AGM可根据需要将今年已获取研发积分提升至 <span class="num-good">1120 / 1160分</span>，但需在 <span class="num-warn">12月31日</span> 前申请获取完成。</div>
+          <div class="policy-title">1. 产品范围扩大</div>
+          <div class="policy-text"><strong>变化内容：</strong>产品范围由 <span class="num-hl">22项</span> 扩大至 <span class="num-good">28项</span>。新增重型车辆GLONASS装置、酒精点火锁、独立卫星导航设备，以及低、中、高技术复杂度传感器，共6类。</div>
         </div>
 
         <div class="policy-card">
-          <div class="policy-title">2. 紫线政策（电动车/紫线车辆）[预计月底发布]</div>
-          <div class="policy-text">(1) 适用车型与本地化要求
-• 适用车型：包括所有BEV、REEV，以及动力电池容量不低于 25 kWh的PHEV。
-• 工厂要求：工厂自 <span class="num-warn">2027年4月1日</span> 起需具备CKD条件。否则相关车型将因本地化积分不达标，无法获得电车认定及相应补贴。
-(2) 2027年积分门槛
-• 2027年全年积分满分线为 <span class="num-hl">1500分</span>。
-• 自 <span class="num-warn">2027年4月1日</span> 起生产的相关车型，本地化积分门槛为 <span class="num-hl">1200分</span>（不含研发积分）。
-(3) 各年度积分满分线规划
-• 2026年：<span class="num-hl">1000分</span>
-• 2027年：<span class="num-hl">1500分</span>
-• 2028年：<span class="num-hl">2000分</span>
-• 2029年：<span class="num-hl">2567分</span>
-• 2030-2031年：均为 <span class="num-hl">3701分</span>
-• 2032-2033年：均为 <span class="num-hl">5400分</span>
-<strong>影响：</strong>自 <span class="num-warn">2027年1月1日</span> 起，DKD车辆或将无法获取贴息（需满足本地化积分要求）。</div>
+          <div class="policy-title">2. 加强软件国产化要求</div>
+          <div class="policy-text"><strong>变化内容：</strong>多数设备自 <span class="num-warn">2027年6月1日</span> 起，软件须纳入规定的俄／欧亚经济联盟软件名录，或俄企业自用软件清单。</div>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-title">3. 信息娱乐系统新增操作系统要求</div>
+          <div class="policy-text"><strong>变化内容：</strong>增加操作系统登记、安全开发、俄处理器适配及漏洞修复等要求，对应新增 <span class="num-good">40分</span>，部件自身最高积分由 <span class="num-hl">300分</span> 提高至 <span class="num-good">340分</span>。</div>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-title">4. 调整传感器认定方式</div>
+          <div class="policy-text"><strong>变化内容：</strong>由满足指定制造工序，改为满足第九章对应产品要求，并按技术复杂度设置"基本要求"和"提高要求"两级认定门槛。</div>
+        </div>
+
+        <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin:24px 0 14px 0; border-bottom:2px solid var(--navy); padding-bottom:6px;">
+          影响及关注方向
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-title">1. 评估新增产品的开发机会</div>
+          <div class="policy-text">可评估重型车辆GLONASS装置、酒精点火锁、独立卫星导航设备的产品开发及本地化机会；其整车计分依据仍需进一步确认（现草案中未涉及）。</div>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-title">2. 关注信息娱乐系统新增40分的获取路径</div>
+          <div class="policy-text">据消息，Yandex正在开发两款操作系统。若符合草案要求，可争取新增 <span class="num-good">40分</span>，有望帮助信息娱乐系统达到 <span class="num-warn">2028年</span> 起 <span class="num-warn">245分</span> 的国产认定门槛。</div>
+        </div>
+
+        <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin:24px 0 14px 0; border-bottom:2px solid var(--navy); padding-bottom:6px;">
+          二、自动驾驶辅助系统传感器修订草案
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-title">1. 主要变化</div>
+          <div class="policy-text"><strong>变化内容：</strong>草案针对驾驶辅助系统的摄像头、雷达和激光雷达，主要变化是提高本地化要求，并按达标数量占装车总数的比例计分。以摄像头为例，现行要求为壳体制造、组装和检验，草案进一步细化了条件，获取积分的难度更大。<strong>结论：</strong>可作为后续本地化规划的备选项目，暂不作为重点。</div>
+        </div>
+
+        <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin:24px 0 14px 0; border-bottom:2px solid var(--navy); padding-bottom:6px;">
+          三、优惠汽车贷款修订草案
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-title">1. ICE及电池容量≤25kWh的PHEV补贴条件</div>
+          <div class="policy-text"><strong>补贴标准：</strong>补贴 <span class="num-good">10%</span> 车价，需同时满足以下条件：(1) 车辆价格 <span class="num-warn">≤200万卢布</span>；(2) 总质量 <span class="num-warn">不超过3.5吨</span>；(3) 有 <span class="num-warn">2名及以上未成年子女</span>；(4) 积分已正式获取，且 <span class="num-warn">≥3000分</span>。</div>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-title">2. BEV/REEV和电池容量≥25kWh的PHEV补贴条件</div>
+          <div class="policy-text"><strong>第一档：</strong>补贴 <span class="num-good">10%</span> 车价（上限 <span class="num-warn">≤50万卢布</span>），条件：积分已正式获取，且 <span class="num-warn">≥1200分</span>（不含研发积分）。<strong>第二档：</strong>补贴 <span class="num-good">35%</span> 车价（上限 <span class="num-warn">≤92.5万卢布</span>），条件：积分已正式获取，且 <span class="num-warn">≥2500分</span>（不含研发积分）。</div>
         </div>
       </div>
     </section>
   </div>
 
   <!-- ==================== Tab 5: 待决策 / 亮点 / 下月重点 ==================== -->
-  <div id="tab-exec" class="tab-content">
+  <div id="tab-exec" class="tab-content" role="tabpanel" aria-label="五、待决策、亮点与下月重点">
     <section class="section-block">
       <div class="section-title">
         <span>五、待决策事项、本月亮点与下月重点</span>
       </div>
 
-      <!-- 待决策权衡矩阵 -->
+      <!-- 待高管决策事项 -->
       <div class="card" style="margin-bottom:20px;">
-        <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:12px; border-bottom:2px solid var(--navy); padding-bottom:6px;">
-          待高管决策事项权衡矩阵 (Impact vs. Urgency)
+        <div class="decision-head">
+          <span>待高管决策事项</span>
+          <span class="decision-count">共 10 项 · 按提交顺序</span>
         </div>
-        
-        <div class="matrix-grid">
-          <div class="matrix-card high-high">
-            <span class="matrix-tag">项目交付风险 (High Impact / High Urgency)</span>
-            <div style="font-size:12px; font-weight:700; color:#9B1C1C; margin-bottom:6px;">1. AGN 土建延期及设备发运周期风险 — 责任人：外方、国际物流部</div>
-            <p style="font-size:11.5px; color:#7F1D1D; margin-bottom:8px;">土建进度延期，需外方制定追赶计划并于 10 月 26 日前明确；设备发运需求周期为 35 天，当前物流保障周期约 43 天，项目存在约 7 天延期风险。</p>
-            <div style="font-size:11px; background:#FFF; padding:10px; border-radius:4px; border:1px solid #FEB2B2;">
-              决策建议：协调外方提交可执行的土建追赶计划，并由国际物流部明确 35 天发运保障方案，同步评估安装调试节点影响。
+        <div class="decision-list">
+          <div class="decision-item">
+            <div class="decision-no">01</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">T4L 气囊 240 分方案待高层确认</span><span class="decision-owner">责任人 陈斌</span>
+              </div>
+              <div class="decision-desc">T4L 气囊 240 分方案尚待高层决策确认，影响 T4L 车型积分达标进度。</div>
+              <div class="decision-advice"><span class="k">建议</span>推动高层尽快确认方案，同步准备备选路径。</div>
             </div>
           </div>
-
-          <div class="matrix-card high-mid">
-            <span class="matrix-tag">积分规划决策 (High Impact / Medium Urgency)</span>
-            <div style="font-size:12px; font-weight:700; color:#744210; margin-bottom:6px;">2. 3701 计划中 2.0T 发动机方案打合 — 责任人：瞿国峰、Karagin</div>
-            <p style="font-size:11.5px; color:#713F12; margin-bottom:8px;">3701 计划涉及的 2.0T 发动机方案尚待中外双方打合决策，影响后续目标任务下发及积分切换安排。</p>
-            <div style="font-size:11px; background:#FFF; padding:10px; border-radius:4px; border:1px solid #F6E05E;">
-              决策建议：尽快组织双方确认发动机方案及决策结论，作为 3701 计划下发的前置条件。
+          <div class="decision-item">
+            <div class="decision-no">02</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">R&amp;D 积分 专题汇报</span><span class="decision-owner">责任人 王宇敏、肖俊华</span>
+              </div>
+              <div class="decision-desc">需按商务-付款计划打开，确保有相应的12月15日前的落地计划</div>
+              <div class="decision-advice"><span class="k">建议</span>尽快组织专题汇报，明确研发积分目标达成路径、责任分工及时间节点。</div>
             </div>
           </div>
-
-          <div class="matrix-card high-mid">
-            <span class="matrix-tag">车型计划与节点确认 (High Impact / Medium Urgency)</span>
-            <div style="font-size:12px; font-weight:700; color:#744210; margin-bottom:6px;">3. LRPP 车型 SOP 时间批准 — 责任人：杨华、Karagin</div>
-            <p style="font-size:11.5px; color:#713F12; margin-bottom:8px;">J7 FL ICE 版型及 L8 REEV 车型的 SOP 时间仍待批准，需尽快明确正式节点。</p>
-            <div style="font-size:11px; background:#FFF; padding:10px; border-radius:4px; border:1px solid #F6E05E;">
-              决策建议：推动相关责任方完成 SOP 时间确认，及时同步 LRPP 计划及项目节点。
+          <div class="decision-item">
+            <div class="decision-no">03</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">安全带缺分方案汇报</span><span class="decision-owner">责任人 陈斌</span>
+              </div>
+              <div class="decision-desc">安全带零件存在积分缺口，方案尚待高层确认，影响整车积分达标。</div>
+              <div class="decision-advice"><span class="k">建议</span>尽快组织汇报，明确补分方案及替代路径，评估对整车积分的影响。</div>
             </div>
           </div>
-
-          <div class="matrix-card high-mid">
-            <span class="matrix-tag">AGN 项目投资方案 (High Impact / Medium Urgency)</span>
-            <div style="font-size:12px; font-weight:700; color:#744210; margin-bottom:6px;">4. AGN 研发积分投资方案确认 — 责任人：王仲贵</div>
-            <p style="font-size:11.5px; color:#713F12; margin-bottom:8px;">AGN 项目研发积分投资方案尚待确认，需明确投资方案及后续执行依据。</p>
-            <div style="font-size:11px; background:#FFF; padding:10px; border-radius:4px; border:1px solid #F6E05E;">
-              决策建议：组织相关方确认投资方案，并明确结论、责任分工及完成时间。
+          <div class="decision-item">
+            <div class="decision-no">04</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">电子电器件满分方案汇报</span><span class="decision-owner">责任人 郭同刚</span>
+              </div>
+              <div class="decision-desc">电子电器件满分路径尚待汇报确认，涉及多项零部件本地化及法规修订进展。</div>
+              <div class="decision-advice"><span class="k">建议</span>组织专题汇报，梳理满分路径及关键卡点，明确推进计划。</div>
             </div>
           </div>
-
-          <div class="matrix-card high-mid">
-            <span class="matrix-tag">本地化积分切换 (High Impact / Medium Urgency)</span>
-            <div style="font-size:12px; font-weight:700; color:#744210; margin-bottom:6px;">5. 本地化积分切换方案确认 — 责任人：衡志平</div>
-            <p style="font-size:11.5px; color:#713F12; margin-bottom:8px;">当前待切换零件数量较多，但实际仅需满足 300 分，切换方案尚未达成一致。</p>
-            <div style="font-size:11px; background:#FFF; padding:10px; border-radius:4px; border:1px solid #F6E05E;">
-              决策建议：围绕 300 分目标重新核对候选零件及切换节奏，尽快形成一致方案并明确执行清单。
+          <div class="decision-item">
+            <div class="decision-no">05</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">V27 ACT 证书获取风险</span><span class="decision-owner">责任人 马丽、吴强</span>
+              </div>
+              <div class="decision-desc">V27 需在 12 月 15 日生产前取得 ACT 证书，否则生产后无法激活 EPTS、无法销售。当前采购反馈 12 月 10 日才能提交申请，时间无法按期获取。</div>
+              <div class="decision-advice"><span class="k">建议</span>协调采购及认证团队压缩申请周期，或评估调整生产计划的可行性。</div>
             </div>
           </div>
-
-          <div class="matrix-card">
-            <span class="matrix-tag" style="background:var(--navy); color:#FFF;">项目签批与指令 (Cross-Functional)</span>
-            <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px;">6. AGN 路试跑道临时方案会签及签批 — 责任人：崔亮</div>
-            <p style="font-size:11.5px; color:var(--ink); margin-bottom:6px;">AGN 路试跑道临时方案仍需完成中外方会签及领导签批。</p>
-          </div>
-
-          <div class="matrix-card">
-            <span class="matrix-tag" style="background:var(--navy); color:#FFF;">项目指令闭环 (Cross-Functional)</span>
-            <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px;">7. AGM L8、T22FL CKD 项目取消指令 — 责任人：汪敏</div>
-            <p style="font-size:11.5px; color:var(--ink); margin-bottom:6px;">AGM L8 和 T22FL CKD 项目取消指令尚待完成，需推动相关流程闭环。</p>
-          </div>
-
-          <div class="matrix-card high-mid">
-            <span class="matrix-tag">LRPP规划确认 (High Impact / Medium Urgency)</span>
-            <div style="font-size:12px; font-weight:700; color:#744210; margin-bottom:6px;">8. LRPP 规划到车型版型的五年量纲确认 — 责任人：舒文斌</div>
-            <p style="font-size:11.5px; color:#713F12; margin-bottom:8px;">需依据 LRPP 规划明确到车型版型的五年量纲，作为后续车型规划与目标分解的依据；提报信息要求于 10 月 30 日前完成。</p>
-            <div style="font-size:11px; background:#FFF; padding:10px; border-radius:4px; border:1px solid #F6E05E;">
-              决策建议：请责任人确认五年量纲及车型版型口径，并按期完成确认。
+          <div class="decision-item">
+            <div class="decision-no">06</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">待调整车型最终变动方案待动总签批释放</span><span class="decision-owner">责任人 王小聪</span>
+              </div>
+              <div class="decision-desc">待调整车型的最终变动方案尚未获得动总签批释放，影响后续积分规划及开发节奏。</div>
+              <div class="decision-advice"><span class="k">建议</span>推动动总尽快完成签批释放，避免影响 downstream 工作。</div>
             </div>
           </div>
-
-          <div class="matrix-card high-mid">
-            <span class="matrix-tag">换动计划与节点签批 (High Impact / Medium Urgency)</span>
-            <div style="font-size:12px; font-weight:700; color:#744210; margin-bottom:6px;">9. 换动计划及 SOP 等信息签批下发 — 责任人：王小聪</div>
-            <p style="font-size:11.5px; color:#713F12; margin-bottom:8px;">换动计划涉及的换动方式、SOP 时间等信息尚需签批下发；提报信息要求于 10 月 30 日前完成。</p>
-            <div style="font-size:11px; background:#FFF; padding:10px; border-radius:4px; border:1px solid #F6E05E;">
-              决策建议：明确换动方式及对应 SOP 节点，完成签批并正式下发。
+          <div class="decision-item">
+            <div class="decision-no">07</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">2028 年 2000 分积分方案确认</span><span class="decision-owner">责任人 曹现康、黄宏祥</span>
+              </div>
+              <div class="decision-desc">2028 年 2000 分积分方案尚待确认，需提前规划路径。</div>
+            </div>
+          </div>
+          <div class="decision-item">
+            <div class="decision-no">08</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">1500 分研发积分落地</span><span class="decision-owner">责任人 王凯华</span>
+              </div>
+              <div class="decision-desc">1500 分研发积分方案已确定，需推动实际落地执行。</div>
+            </div>
+          </div>
+          <div class="decision-item">
+            <div class="decision-no">09</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">AGN 项目供应商人员工作签邀请函办理</span><span class="decision-owner">责任人 衡志平</span>
+              </div>
+              <div class="decision-desc">AGN 项目供应商人员工作签邀请函需加快办理，影响安装调试人员到位。</div>
+            </div>
+          </div>
+          <div class="decision-item">
+            <div class="decision-no">10</div>
+            <div class="decision-main">
+              <div class="decision-title-row">
+                <span class="decision-title">AGN 工厂化学品运输方式承接主体决策</span><span class="decision-owner">责任人 王军茂</span>
+              </div>
+              <div class="decision-desc">AGN 工厂化学品运输方式承接主体尚待决策，11 月底前务必启动发运。</div>
+              <div class="decision-advice"><span class="k">建议</span>尽快明确承接主体并启动发运，避免影响生产准备节点。</div>
             </div>
           </div>
         </div>
@@ -700,11 +827,11 @@
           </div>
 
           <ul class="bullet-list good">
-            <li><strong>经营汇报与过程管理：</strong>固化 KD 工作数据底座，积分、项目、专项及科室月度工作均建立专门在线表单，实现工作信息从流程化收集到量化跟踪、可视化呈现；本月组织积分会 3 场，跟踪事项 30 余项，关闭 10 项。</li>
-            <li><strong>AGN 项目建设与设备交付：</strong>完成 AGN 项目涂装废旧设备拆除工具发运（10 月 15 日）；完成首批涂装工具发运，共 3 辆卡车；完成设备合同及 CKD 协议签署，并办理首批 66 家涂装供应商邀请函。</li>
-            <li><strong>车型项目推进与工艺协同：</strong>完成 T28FL KD 项目预研；完成 AGM L8 车型工艺方案会签；推进 AGS C4 车型设备调试并完成工艺验证；完成 AGN 项目焊装人员学习接待；完成 AGT-TY 8AT 装配线设备及工艺开发服务合同价格打合并发送外方。</li>
-            <li><strong>政策研究与本地化支持：</strong>开展研发积分政策、紫线政策及未来贴息政策培训解读，结合 2027 年电车积分规划分析潜在影响；完成 FM 市场竞品车型本地化成果对比分析，并持续推进 SPIC4 修订及 AGN 工厂项目支持。</li>
-            <li><strong>积分规划与核心风险件识别：</strong>完成按车型配置搭建积分规划表基础数据；提取 3701 规划核心风险件并明确责任人，按 2026 年底锁定方案启动开发；已选取规划清单外零件，后续仍需与 AGR、ARDC 沟通并最终锁定。</li>
+            <li><strong>3701 清单签署与积分规划落地：</strong>与 AGR 地产化团队完成首版本 3701 清单会签并释放 PMT 团队；3701 第一版签字计划已传递；按照配置完成 3701 地产化清单维护。</li>
+            <li><strong>AGN 项目建设与设备发运：</strong>完成 AGN 设备合同、CKD 协议、试验车销售合同、工程技术服务协议签署；推动首批设备完成装箱起运，建立全景发运表格监控体系；完成 AGN 三款车型调试件订单传递并启动生产，首款车型调试件车身部分已完成装箱起运。</li>
+            <li><strong>积分方案确定与切换推进：</strong>确定 1500 分方案（ERA 78 分、双域 225 分、涂装胶蜡前处理 20 分）；2567 二阶段切换清单初步满足，待与 MJV 打合；深度管理 T4L 追赶零件地产化，已确认方向盘 10 分、中涂 10 分；C7 积分追赶方案 F4J16C 发动机 1.5 倍系数已在 NAMI 排队试验。</li>
+            <li><strong>政策研究与合规体系建设：</strong>梳理 SPIC 义务并转化为在线表格持续追踪；搜集竞品车型本地化积分及政策获取情况，整理成在线文档定期更新；面向质量部门开展政策培训；持续跟踪电子电器件、传感器及优惠汽车贷款等政策草案更新；协助 AGN 邀请函办理。</li>
+            <li><strong>资金保障与商务协调：</strong>沟通通过 AGK 先付 CKD 件款 2.17 亿元进行抵押，保障设备发运。</li>
           </ul>
         </div>
 
@@ -714,11 +841,12 @@
           </div>
 
           <ul class="bullet-list next">
-            <li><strong>积分目标与切换方案：</strong>推进 2567 分与 1500 分方案落地； 3701 分与 2000 分清单梳理及目标任务下发；跟踪 2026 年底 2567 分切换闭环，并推进 2027 年中旬切换零件问题。</li>
-            <li><strong>AGN 工厂建设与交付：</strong>跟进设备发运，力争月底前完成 95% 以上发运任务并及时整理报关资料；跟进人员邀请函及签证办理、安装调试人员到位、路试跑道临时方案签批，以及调试订单传递和生产发运。</li>
-            <li><strong>合同、质量协议与工厂支持：</strong>完成约 30 份 AGS 合同流程审批及盖章；赴 AGS 工厂学习 DKD/CKD 索赔协议、质量协议签署及地产化积分相关工作；推进 AGT-TY 8AT 装配线设备和工艺开发服务合同签署及其他合同起草。</li>
-            <li><strong>车型项目与政策跟进：</strong>推进 AGM 启动指令及 20 JPH 线方案确认、AGS C4 项目及 LRPP 调整；跟进整车试验与 OTTC 申请；持续跟踪紫线政策发布、SPIC4 提报、本地化件承诺梳理、监管机制确定及各工厂风险识别。</li>
-            <li><strong>配置核对与核心零件落地：</strong>与配置管理依据配置表完成核对，跟进 2567 分车型核心零件落地；推进 3701 核心风险件开发与风险识别；与 AGR、ARDC 沟通并锁定规划清单外零件，启动布点开发。</li>
+            <li><strong>3701 定点与布点计划：</strong>结合已签批的 3701 清单，完成布点计划与出版二级计划的维护工作；推进 3701 定点计划落地。</li>
+            <li><strong>AGN 设备发运与进场安调：</strong>继续推进 AGN 工厂设备发货，预计 12 月底完成；推进 AGN 设备进场安调，计划 12 月 15 日开始；完成 3 款车型调试件发运，协调处理设备发运过程问题；确认后台部门支持人员清单。</li>
+            <li><strong>积分切换与方案落地：</strong>2567 二阶段切换清单与外方签字版传递给相关责任人；确保研发积分 1500 分落地；T4L 积分追赶件落地；T9-2.15 满分件深度管理核查风险；C7 地产化发动机 1.5 倍系数落地。</li>
+            <li><strong>ACT 证书获取与发运跟踪：</strong>V27/ET/ET8 双域 ACT 获取；AGS 总装 E0Y、E02、V27 SKD 工艺设备发运计划跟踪，需 12 月 5 日前发运；总装车间提产设备商务工作、清关进厂及安调准备。</li>
+            <li><strong>政策跟踪与合规管理：</strong>继续梳理 SPIC 其他板块义务；持续跟踪政策动态；拓展税收政策相关内容的整理、分析与沉淀。</li>
+            <li><strong>新项目立项与工艺方案：</strong>推进 M36T-PHEV 项目复产、T1EFL-MY(T7) 项目新增物料号、T1GC(C7)-8AT 项目落地、T1Q(L6)-REEV CKD 项目立项、C4&amp;L4-BEV 项目立项等；完成 T28FL 导入 AGK 工艺技术方案交流及文件签署。</li>
           </ul>
         </div>
       </div>
@@ -731,8 +859,8 @@
 
 <script>
 /* ==================== 1. 原始数据 (纯净无删减) ==================== */
-const SCORE_DATA = {"rows":[{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 尊贵型","date":"2027/01/01","total":2480.0,"rd":429.0,"line":900.0,"parts":1151.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 尊贵型","date":"2027/03/12","total":2799.0,"rd":300.0,"line":900.0,"parts":1599.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 舒适型","date":"2027/01/01","total":2296.0,"rd":429.0,"line":900.0,"parts":967.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 舒适型","date":"2027/03/12","total":2615.0,"rd":300.0,"line":900.0,"parts":1415.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 豪华型","date":"2027/01/01","total":2480.0,"rd":429.0,"line":900.0,"parts":1151.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 豪华型","date":"2027/03/12","total":2799.0,"rd":300.0,"line":900.0,"parts":1599.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+7DCT-AWD 尊贵型","date":"2027/01/01","total":2480.0,"rd":429.0,"line":900.0,"parts":1151.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+7DCT-AWD 尊贵型","date":"2027/03/12","total":2809.0,"rd":300.0,"line":900.0,"parts":1609.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-AWD 尊贵","date":"2027/01/01","total":2489.0,"rd":429.0,"line":900.0,"parts":1160.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-AWD 尊贵","date":"2027/03/12","total":2921.0,"rd":300.0,"line":900.0,"parts":1721.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-AWD 豪华","date":"2027/01/01","total":2489.0,"rd":429.0,"line":900.0,"parts":1160.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-AWD 豪华","date":"2027/03/12","total":2921.0,"rd":300.0,"line":900.0,"parts":1721.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-FWD 尊贵","date":"2027/01/01","total":2489.0,"rd":429.0,"line":900.0,"parts":1160.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-FWD 尊贵","date":"2027/03/12","total":2921.0,"rd":300.0,"line":900.0,"parts":1721.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-FWD 豪华","date":"2027/01/01","total":2489.0,"rd":429.0,"line":900.0,"parts":1160.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-FWD 豪华","date":"2027/03/12","total":2921.0,"rd":300.0,"line":900.0,"parts":1721.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+6DCT-FWD 尊贵","date":"2027/01/01","total":2797.0,"rd":429.0,"line":900.0,"parts":1468.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+6DCT-FWD 尊贵","date":"2027/03/12","total":3142.0,"rd":300.0,"line":900.0,"parts":1942.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2797.0,"rd":429.0,"line":900.0,"parts":1468.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+6DCT-FWD 豪华","date":"2027/03/12","total":3142.0,"rd":300.0,"line":900.0,"parts":1942.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+7DCT-AWD 尊贵","date":"2027/01/01","total":2281.0,"rd":429.0,"line":900.0,"parts":952.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+7DCT-AWD 尊贵","date":"2027/03/12","total":2817.0,"rd":300.0,"line":900.0,"parts":1617.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+6DCT-FWD 舒适","date":"2027/01/01","total":2468.0,"rd":429.0,"line":900.0,"parts":1139.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+6DCT-FWD 舒适","date":"2027/03/12","total":2567.5,"rd":300.0,"line":900.0,"parts":1367.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2496.0,"rd":429.0,"line":900.0,"parts":1167.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+6DCT-FWD 豪华","date":"2027/03/12","total":2595.5,"rd":300.0,"line":900.0,"parts":1395.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+7DCT-AWD 舒适","date":"2027/01/01","total":2468.0,"rd":429.0,"line":900.0,"parts":1139.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+7DCT-AWD 舒适","date":"2027/03/12","total":2577.5,"rd":300.0,"line":900.0,"parts":1377.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+7DCT-AWD 豪华","date":"2027/01/01","total":2478.0,"rd":429.0,"line":900.0,"parts":1149.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+7DCT-AWD 豪华","date":"2027/03/12","total":2577.5,"rd":300.0,"line":900.0,"parts":1377.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+MT-FWD 舒适","date":"2027/01/01","total":2468.0,"rd":429.0,"line":900.0,"parts":1139.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+MT-FWD 舒适","date":"2027/03/12","total":2567.5,"rd":300.0,"line":900.0,"parts":1367.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 奥华黑黑","date":"2027/01/01","total":2727.0,"rd":429.0,"line":900.0,"parts":1398.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 奥华黑黑","date":"2027/03/12","total":2722.0,"rd":300.0,"line":900.0,"parts":1522.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 舒适黑黑","date":"2027/01/01","total":2727.0,"rd":429.0,"line":900.0,"parts":1398.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 舒适黑黑","date":"2027/03/12","total":2722.0,"rd":300.0,"line":900.0,"parts":1522.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 豪华黑棕","date":"2027/01/01","total":2727.0,"rd":429.0,"line":900.0,"parts":1398.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 豪华黑棕","date":"2027/03/12","total":2722.0,"rd":300.0,"line":900.0,"parts":1522.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 舒适黑黑","date":"2027/01/01","total":2591.0,"rd":429.0,"line":900.0,"parts":1262.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 舒适黑黑","date":"2027/03/12","total":2624.5,"rd":300.0,"line":900.0,"parts":1424.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 豪华黑棕","date":"2027/01/01","total":2591.0,"rd":429.0,"line":900.0,"parts":1262.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 豪华黑棕","date":"2027/03/12","total":2624.5,"rd":300.0,"line":900.0,"parts":1424.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 豪华黑黑","date":"2027/01/01","total":2591.0,"rd":429.0,"line":900.0,"parts":1262.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 豪华黑黑","date":"2027/03/12","total":2624.5,"rd":300.0,"line":900.0,"parts":1424.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"1.6+7DCT-FWD 舒适","date":"2027/01/01","total":2648.0,"rd":429.0,"line":900.0,"parts":1319.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"1.6+7DCT-FWD 舒适","date":"2027/03/12","total":2991.5,"rd":300.0,"line":900.0,"parts":1791.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"1.6+7DCT-FWD 豪华","date":"2027/01/01","total":2648.0,"rd":429.0,"line":900.0,"parts":1319.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"1.6+7DCT-FWD 豪华","date":"2027/03/12","total":2991.5,"rd":300.0,"line":900.0,"parts":1791.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 尊贵-6气囊","date":"2027/01/01","total":2253.0,"rd":429.0,"line":900.0,"parts":924.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 尊贵-6气囊","date":"2027/03/12","total":2749.0,"rd":300.0,"line":900.0,"parts":1549.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 尊贵-9气囊","date":"2027/01/01","total":2253.0,"rd":429.0,"line":900.0,"parts":924.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 尊贵-9气囊","date":"2027/03/12","total":2749.0,"rd":300.0,"line":900.0,"parts":1549.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 豪华","date":"2027/01/01","total":2253.0,"rd":429.0,"line":900.0,"parts":924.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 豪华","date":"2027/03/12","total":2749.0,"rd":300.0,"line":900.0,"parts":1549.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 尊贵黑棕","date":"2027/01/01","total":2272.0,"rd":429.0,"line":900.0,"parts":943.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 尊贵黑棕","date":"2027/03/12","total":2237.0,"rd":300.0,"line":900.0,"parts":1037.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 尊贵黑黑","date":"2027/01/01","total":2272.0,"rd":429.0,"line":900.0,"parts":943.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 尊贵黑黑","date":"2027/03/12","total":2247.0,"rd":300.0,"line":900.0,"parts":1047.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 豪华黑黑","date":"2027/01/01","total":2272.0,"rd":429.0,"line":900.0,"parts":943.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 豪华黑黑","date":"2027/03/12","total":2212.0,"rd":300.0,"line":900.0,"parts":1012.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-7座","config":"2.0+8AT-AWD 尊贵全黑","date":"2027/01/01","total":2265.0,"rd":429.0,"line":900.0,"parts":936.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-7座","config":"2.0+8AT-AWD 尊贵全黑","date":"2027/03/12","total":2235.0,"rd":300.0,"line":900.0,"parts":1035.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"1.6+7DCT-FWD 豪华","date":"2027/01/01","total":2744.5,"rd":1160.0,"line":900.0,"parts":684.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"1.6+7DCT-FWD 豪华","date":"2027/06/09","total":2670.0,"rd":400.0,"line":900.0,"parts":1370.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"1.6+7DCT-FWD 豪华极致","date":"2027/01/01","total":2744.5,"rd":1160.0,"line":900.0,"parts":684.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"1.6+7DCT-FWD 豪华极致","date":"2027/06/09","total":2670.0,"rd":400.0,"line":900.0,"parts":1370.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"2.0+8AT-FWD 尊贵","date":"2027/01/01","total":2609.5,"rd":1160.0,"line":900.0,"parts":549.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"2.0+8AT-FWD 尊贵","date":"2027/06/09","total":2750.0,"rd":400.0,"line":900.0,"parts":1450.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 尊贵","date":"2027/01/01","total":2603.0,"rd":1000.0,"line":900.0,"parts":703.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 舒适","date":"2027/01/01","total":2603.0,"rd":1000.0,"line":900.0,"parts":703.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2603.0,"rd":1000.0,"line":900.0,"parts":703.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 尊贵","date":"2027/05/01","total":2683.5,"rd":600.0,"line":900.0,"parts":1183.5,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 舒适","date":"2027/05/01","total":2683.5,"rd":600.0,"line":900.0,"parts":1183.5,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 豪华","date":"2027/05/01","total":2683.5,"rd":600.0,"line":900.0,"parts":1183.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 尊贵","date":"2027/01/01","total":2812.5,"rd":1160.0,"line":900.0,"parts":752.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 尊贵","date":"2027/06/09","total":2749.0,"rd":400.0,"line":900.0,"parts":1449.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 舒适","date":"2027/01/01","total":2812.5,"rd":1160.0,"line":900.0,"parts":752.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 舒适","date":"2027/06/09","total":2749.0,"rd":400.0,"line":900.0,"parts":1449.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2812.5,"rd":1160.0,"line":900.0,"parts":752.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 豪华","date":"2027/06/09","total":2749.0,"rd":400.0,"line":900.0,"parts":1449.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.6+7DCT-AWD 尊贵","date":"2027/01/01","total":2605.0,"rd":1160.0,"line":900.0,"parts":545.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.6+7DCT-AWD 尊贵","date":"2027/06/09","total":2648.0,"rd":400.0,"line":900.0,"parts":1348.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.6+7DCT-AWD 豪华","date":"2027/01/01","total":2605.0,"rd":1160.0,"line":900.0,"parts":545.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.6+7DCT-AWD 豪华","date":"2027/06/09","total":2623.0,"rd":400.0,"line":900.0,"parts":1323.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY","config":"1.6+7DCT-AWD 高-豪华","date":"2027/01/01","total":2602.5,"rd":1160.0,"line":900.0,"parts":542.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY","config":"1.6+7DCT-AWD 高-豪华","date":"2027/06/09","total":2595.0,"rd":400.0,"line":900.0,"parts":1295.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-AWD 高-尊贵","date":"2027/01/01","total":2602.5,"rd":1160.0,"line":900.0,"parts":542.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-AWD 高-尊贵","date":"2027/06/09","total":2595.0,"rd":400.0,"line":900.0,"parts":1295.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-FWD 尊贵","date":"2027/01/01","total":2682.5,"rd":1160.0,"line":900.0,"parts":622.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-FWD 尊贵","date":"2027/06/09","total":2695.0,"rd":400.0,"line":900.0,"parts":1395.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-FWD 舒适","date":"2027/01/01","total":2682.5,"rd":1160.0,"line":900.0,"parts":622.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-FWD 舒适","date":"2027/06/09","total":2695.0,"rd":400.0,"line":900.0,"parts":1395.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 矢量","date":"2027/01/01","total":2626.5,"rd":1160.0,"line":900.0,"parts":566.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 矢量","date":"2027/06/09","total":2585.0,"rd":400.0,"line":900.0,"parts":1285.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 舒适","date":"2027/01/01","total":2626.5,"rd":1160.0,"line":900.0,"parts":566.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 舒适","date":"2027/06/09","total":2585.0,"rd":400.0,"line":900.0,"parts":1285.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 豪华","date":"2027/01/01","total":2626.5,"rd":1160.0,"line":900.0,"parts":566.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 豪华","date":"2027/06/09","total":2585.0,"rd":400.0,"line":900.0,"parts":1285.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8-P","code":"T26-P","config":"1.5+3DHT-AWD 尊贵","date":"2027/06/09","total":1620.0,"rd":400.0,"line":900.0,"parts":320.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"L4","code":"T13T","config":"1.5+6DCT-FWD 舒适","date":"2027/01/01","total":2631.0,"rd":1000.0,"line":900.0,"parts":731.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"L4","code":"T13T","config":"1.5+6DCT-FWD 舒适","date":"2027/05/01","total":2711.5,"rd":600.0,"line":900.0,"parts":1211.5,"category":"ICE","target":2567.0},{"factory":"AGS","model":"L4","code":"T13T","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2631.0,"rd":1000.0,"line":900.0,"parts":731.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"L4","code":"T13T","config":"1.5+6DCT-FWD 豪华","date":"2027/05/01","total":2711.5,"rd":600.0,"line":900.0,"parts":1211.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"L8-R","code":"T1G-R","config":"1.5+DHT-FWD 尊贵","date":"2027/06/09","total":1619.0,"rd":400.0,"line":900.0,"parts":319.0,"category":"NEV","target":1500.0},{"factory":"AGM","model":"L8-R","code":"T1G-R","config":"1.5+DHT-FWD 豪华","date":"2027/06/09","total":1619.0,"rd":400.0,"line":900.0,"parts":319.0,"category":"NEV","target":1500.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 标准型黑","date":"2027/01/01","total":2629.0,"rd":1160.0,"line":900.0,"parts":569.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 标准型黑","date":"2027/06/09","total":2666.0,"rd":400.0,"line":900.0,"parts":1366.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 豪华型棕","date":"2027/01/01","total":2629.0,"rd":1160.0,"line":900.0,"parts":569.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 豪华型棕","date":"2027/06/09","total":2566.0,"rd":400.0,"line":900.0,"parts":1266.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 豪华型黑","date":"2027/01/01","total":2629.0,"rd":1160.0,"line":900.0,"parts":569.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 豪华型黑","date":"2027/06/09","total":2566.0,"rd":400.0,"line":900.0,"parts":1266.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"ET-R","code":"E0Y","config":"1.5+DHT-AWD 尊贵全黑","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET-R","code":"E0Y","config":"1.5+DHT-AWD 尊贵治愈棕","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET-R","code":"E0Y","config":"1.5+DHT-AWD 尊贵瓦青灰","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET-R","code":"E0Y","config":"1.5+DHT-AWD 尊贵黑化版","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET8-R","code":"E02","config":"1.5+DHT-AWD 尊贵全黑","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET8-R","code":"E02","config":"1.5+DHT-AWD 尊贵黑米","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"V27-R","code":"S5D","config":"1.5+DHT-AWD 舒适黑灰","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"ET-R","code":"E0Y-FL","config":"1.5+DHT-AWD 尊贵黑棕","date":"2027/05/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"ET-R","code":"E0Y-FL","config":"1.5+DHT-AWD 尊贵黑灰","date":"2027/04/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"ET-R","code":"E0Y-FL","config":"1.5+DHT-AWD 舒适黑黑","date":"2027/05/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"ET8-R","code":"E02","config":"1.5+DHT-AWD 尊贵黑米","date":"2027/06/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V25-R","code":"S59D","config":"1.5+DHT-AWD 尊贵黑棕","date":"2027/05/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V25-R","code":"S59D","config":"1.5+DHT-AWD 尊贵黑黑","date":"2027/05/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V25-R","code":"S59D","config":"1.5+DHT-AWD 舒适黑黑","date":"2027/06/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V27-R","code":"S5D","config":"1.5+DHT-AWD 豪华黑棕","date":"2027/03/01","total":2001.0,"rd":750.0,"line":900.0,"parts":351.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V27-R","code":"S5D","config":"1.5+DHT-AWD 豪华黑灰","date":"2027/03/01","total":2001.0,"rd":750.0,"line":900.0,"parts":351.0,"category":"NEV","target":1500.0}],"factories":["AGK","AGM","AGS","AGN"],"nodes":{"AGK":["2027/01/01","2027/03/12"],"AGM":["2027/01/01","2027/06/09"],"AGS":["2027/01/01","2027/05/01"],"AGN":["2027/03/01","2027/04/30","2027/05/30","2027/06/30"]},"latest":{"AGK":"2027/03/12","AGM":"2027/06/09","AGS":"2027/05/01","AGN":"2027/06/30"}};
-const GAP_PLAN_DATA = [{"factory":"AGK","model":"T4L","configInclude":"舒适","configExclude":"","title":"T4L 舒适版｜积分缺口应对","detail":"当前缺口：99分\n应对方案合计：预计补分+90分\n重点措施：BCM-开关控制+28分；前副车架+15分；侧玻璃（四门+后风挡）+5分；座椅发泡+5分。"},{"factory":"AGK","model":"T4L","configInclude":"豪华","configExclude":"","title":"T4L 豪华版｜积分缺口应对","detail":"当前缺口：71分\n应对方案合计：预计补分+165分\n重点措施：BCM-开关控制+28分；前副车架+15分；侧玻璃（四门+后风挡）+5分；座椅发泡+5分。"},{"factory":"AGK","model":"T8","configInclude":"AWD","configExclude":"","title":"T8 AWD版｜生产节奏与积分应对","detail":"当前缺口：314分，计划3月达到满分。\n生产安排：结合订单，1月、2月不生产，避免缴纳报废税。"},{"factory":"AGK","model":"T9","configInclude":"尊贵","configExclude":"","title":"T9 尊贵版｜积分缺口应对","detail":"当前缺口：295分，目标为530尊贵版型满分。\n补分措施：被动安全、GLONASS等零件抢节点开发，预计补分220分，推动获取满分。\n销售保障：3月10日前建储约1000台，满足销售需求。"},{"factory":"AGK","model":"T9","configInclude":"豪华","configExclude":"","title":"T9 豪华版｜积分缺口应对","detail":"当前缺口：158分，主要受无ADAS配置限制。\n补分措施：被动安全、GLONASS等零件抢节点开发，预计补分220分，推动获取满分。\n销售保障：3月10日前建储约1000台，满足销售需求。"},{"factory":"AGK","model":"C5","configInclude":"豪华","configExclude":"","title":"C5 豪华版｜积分缺口应对","detail":"当前缺口：271分。\n应对方案合计：预计补分+90分。"},{"factory":"AGK","model":"C5","configInclude":"","configExclude":"豪华","title":"C5 其他版型｜积分缺口应对","detail":"当前缺口：87分。\n应对方案合计：预计补分+90分。\n生产安排：舒适版1月、2月不生产。\n补分措施：GLONASS+22分；BDM-开关控制+28分；被动安全+40分。"},{"factory":"AGK","model":"C7","configInclude":"","configExclude":"","title":"C7｜积分缺口应对","detail":"当前缺口：78分。\n应对方案合计：预计补分+303分。\n重点措施：发动机申请1.5系数，预计增加+130分。"},{"factory":"AGK","model":"L6","configInclude":"AWD","configExclude":"","title":"L6 AWD版｜积分缺口应对","detail":"当前缺口：286分。\n生产安排：1月、2月不生产。\n开发抢节点：争取2月底前完成被动安全+265分、中涂+10分、BDM-开关控制+28分。"}];
+const SCORE_DATA = {"rows":[{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 尊贵型","date":"2027/01/01","total":2503.0,"rd":429.0,"line":900.0,"parts":1174.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 尊贵型","date":"2027/03/12","total":2827.0,"rd":300.0,"line":900.0,"parts":1627.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 舒适型","date":"2027/01/01","total":2319.0,"rd":429.0,"line":900.0,"parts":990.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 舒适型","date":"2027/03/12","total":2643.0,"rd":300.0,"line":900.0,"parts":1443.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 豪华型","date":"2027/01/01","total":2503.0,"rd":429.0,"line":900.0,"parts":1174.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+6DCT-FWD 豪华型","date":"2027/03/12","total":2827.0,"rd":300.0,"line":900.0,"parts":1627.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+7DCT-AWD 尊贵型","date":"2027/01/01","total":2503.0,"rd":429.0,"line":900.0,"parts":1174.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C5","code":"T19C-换标","config":"1.5+7DCT-AWD 尊贵型","date":"2027/03/12","total":2827.0,"rd":300.0,"line":900.0,"parts":1627.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-AWD 尊贵","date":"2027/01/01","total":2512.0,"rd":429.0,"line":900.0,"parts":1183.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-AWD 尊贵","date":"2027/03/12","total":2968.0,"rd":300.0,"line":900.0,"parts":1768.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-AWD 豪华","date":"2027/01/01","total":2512.0,"rd":429.0,"line":900.0,"parts":1183.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-AWD 豪华","date":"2027/03/12","total":2968.0,"rd":300.0,"line":900.0,"parts":1768.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-FWD 尊贵","date":"2027/01/01","total":2512.0,"rd":429.0,"line":900.0,"parts":1183.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-FWD 尊贵","date":"2027/03/12","total":2958.0,"rd":300.0,"line":900.0,"parts":1758.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-FWD 豪华","date":"2027/01/01","total":2512.0,"rd":429.0,"line":900.0,"parts":1183.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"C7","code":"T1GC-换标","config":"1.6+7DCT-FWD 豪华","date":"2027/03/12","total":2958.0,"rd":300.0,"line":900.0,"parts":1758.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+6DCT-FWD 尊贵","date":"2027/01/01","total":2634.0,"rd":429.0,"line":900.0,"parts":1305.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+6DCT-FWD 尊贵","date":"2027/03/12","total":3087.0,"rd":300.0,"line":900.0,"parts":1887.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2634.0,"rd":429.0,"line":900.0,"parts":1305.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+6DCT-FWD 豪华","date":"2027/03/12","total":3087.0,"rd":300.0,"line":900.0,"parts":1887.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+7DCT-AWD 尊贵","date":"2027/01/01","total":2284.0,"rd":429.0,"line":900.0,"parts":955.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"L6","code":"T1Q","config":"1.5+7DCT-AWD 尊贵","date":"2027/03/12","total":2727.0,"rd":300.0,"line":900.0,"parts":1527.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+6DCT-FWD 舒适","date":"2027/01/01","total":2582.5,"rd":429.0,"line":900.0,"parts":1253.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+6DCT-FWD 舒适","date":"2027/03/12","total":2604.5,"rd":300.0,"line":900.0,"parts":1404.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2595.5,"rd":429.0,"line":900.0,"parts":1266.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+6DCT-FWD 豪华","date":"2027/03/12","total":2632.5,"rd":300.0,"line":900.0,"parts":1432.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+7DCT-AWD 舒适","date":"2027/01/01","total":2582.5,"rd":429.0,"line":900.0,"parts":1253.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+7DCT-AWD 舒适","date":"2027/03/12","total":2614.5,"rd":300.0,"line":900.0,"parts":1414.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+7DCT-AWD 豪华","date":"2027/01/01","total":2573.0,"rd":429.0,"line":900.0,"parts":1244.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+7DCT-AWD 豪华","date":"2027/03/12","total":2642.5,"rd":300.0,"line":900.0,"parts":1442.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+MT-FWD 舒适","date":"2027/01/01","total":2582.5,"rd":429.0,"line":900.0,"parts":1253.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T4L","code":"T1EFL","config":"1.5+MT-FWD 舒适","date":"2027/03/12","total":2604.5,"rd":300.0,"line":900.0,"parts":1404.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 奥华黑黑","date":"2027/01/01","total":2759.0,"rd":429.0,"line":900.0,"parts":1430.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 奥华黑黑","date":"2027/03/12","total":2854.0,"rd":300.0,"line":900.0,"parts":1654.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 舒适黑黑","date":"2027/01/01","total":2759.0,"rd":429.0,"line":900.0,"parts":1430.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 舒适黑黑","date":"2027/03/12","total":2854.0,"rd":300.0,"line":900.0,"parts":1654.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 豪华黑棕","date":"2027/01/01","total":2759.0,"rd":429.0,"line":900.0,"parts":1430.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-AWD 豪华黑棕","date":"2027/03/12","total":2854.0,"rd":300.0,"line":900.0,"parts":1654.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 舒适黑黑","date":"2027/01/01","total":2619.0,"rd":429.0,"line":900.0,"parts":1290.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 舒适黑黑","date":"2027/03/12","total":2799.0,"rd":300.0,"line":900.0,"parts":1599.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 豪华黑棕","date":"2027/01/01","total":2619.0,"rd":429.0,"line":900.0,"parts":1290.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 豪华黑棕","date":"2027/03/12","total":2799.0,"rd":300.0,"line":900.0,"parts":1599.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 豪华黑黑","date":"2027/01/01","total":2619.0,"rd":429.0,"line":900.0,"parts":1290.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T7","code":"T1E 24MY","config":"1.6+7DCT-FWD 豪华黑黑","date":"2027/03/12","total":2799.0,"rd":300.0,"line":900.0,"parts":1599.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"1.6+7DCT-FWD 舒适","date":"2027/01/01","total":2681.0,"rd":429.0,"line":900.0,"parts":1352.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"1.6+7DCT-FWD 舒适","date":"2027/03/12","total":3028.5,"rd":300.0,"line":900.0,"parts":1828.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"1.6+7DCT-FWD 豪华","date":"2027/01/01","total":2681.0,"rd":429.0,"line":900.0,"parts":1352.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"1.6+7DCT-FWD 豪华","date":"2027/03/12","total":3028.5,"rd":300.0,"line":900.0,"parts":1828.5,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 尊贵-6气囊","date":"2027/01/01","total":2281.0,"rd":429.0,"line":900.0,"parts":952.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 尊贵-6气囊","date":"2027/03/12","total":2786.0,"rd":300.0,"line":900.0,"parts":1586.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 尊贵-9气囊","date":"2027/01/01","total":2281.0,"rd":429.0,"line":900.0,"parts":952.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 尊贵-9气囊","date":"2027/03/12","total":2786.0,"rd":300.0,"line":900.0,"parts":1586.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 豪华","date":"2027/01/01","total":2286.0,"rd":429.0,"line":900.0,"parts":957.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T8","code":"T18FL4","config":"2.0+7DCT-AWD 豪华","date":"2027/03/12","total":2786.0,"rd":300.0,"line":900.0,"parts":1586.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 尊贵黑棕","date":"2027/01/01","total":2305.0,"rd":429.0,"line":900.0,"parts":976.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 尊贵黑棕","date":"2027/03/12","total":2356.0,"rd":300.0,"line":900.0,"parts":1156.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 尊贵黑黑","date":"2027/01/01","total":2305.0,"rd":429.0,"line":900.0,"parts":976.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 尊贵黑黑","date":"2027/03/12","total":2351.0,"rd":300.0,"line":900.0,"parts":1151.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 豪华黑黑","date":"2027/01/01","total":2305.0,"rd":429.0,"line":900.0,"parts":976.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-5座","config":"2.0+8AT-AWD 豪华黑黑","date":"2027/03/12","total":2351.0,"rd":300.0,"line":900.0,"parts":1151.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-7座","config":"2.0+8AT-AWD 尊贵全黑","date":"2027/01/01","total":2293.0,"rd":429.0,"line":900.0,"parts":964.0,"category":"ICE","target":2567.0},{"factory":"AGK","model":"T9","code":"T28-7座","config":"2.0+8AT-AWD 尊贵全黑","date":"2027/03/12","total":2381.0,"rd":300.0,"line":900.0,"parts":1181.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"1.6+7DCT-FWD 豪华","date":"2027/01/01","total":2744.5,"rd":1160.0,"line":900.0,"parts":684.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"1.6+7DCT-FWD 豪华","date":"2027/06/09","total":2675.0,"rd":400.0,"line":900.0,"parts":1375.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"1.6+7DCT-FWD 豪华极致","date":"2027/01/01","total":2744.5,"rd":1160.0,"line":900.0,"parts":684.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"1.6+7DCT-FWD 豪华极致","date":"2027/06/09","total":2675.0,"rd":400.0,"line":900.0,"parts":1375.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"2.0+8AT-FWD 尊贵","date":"2027/01/01","total":2609.5,"rd":1160.0,"line":900.0,"parts":549.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"A8","code":"M1EFL","config":"2.0+8AT-FWD 尊贵","date":"2027/06/09","total":2585.0,"rd":400.0,"line":900.0,"parts":1285.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 尊贵","date":"2027/01/01","total":2728.0,"rd":1000.0,"line":900.0,"parts":828.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 舒适","date":"2027/01/01","total":2728.0,"rd":1000.0,"line":900.0,"parts":828.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2728.0,"rd":1000.0,"line":900.0,"parts":828.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 尊贵","date":"2027/05/01","total":2616.0,"rd":600.0,"line":900.0,"parts":1116.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 舒适","date":"2027/05/01","total":2616.0,"rd":600.0,"line":900.0,"parts":1116.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"C4","code":"T13C","config":"1.5+6DCT-FWD 豪华","date":"2027/05/01","total":2616.0,"rd":600.0,"line":900.0,"parts":1116.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 尊贵","date":"2027/01/01","total":2812.5,"rd":1160.0,"line":900.0,"parts":752.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 尊贵","date":"2027/06/09","total":2739.0,"rd":400.0,"line":900.0,"parts":1439.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 舒适","date":"2027/01/01","total":2812.5,"rd":1160.0,"line":900.0,"parts":752.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 舒适","date":"2027/06/09","total":2739.0,"rd":400.0,"line":900.0,"parts":1439.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2812.5,"rd":1160.0,"line":900.0,"parts":752.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.5+6DCT-FWD 豪华","date":"2027/06/09","total":2739.0,"rd":400.0,"line":900.0,"parts":1439.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.6+7DCT-AWD 尊贵","date":"2027/01/01","total":2605.0,"rd":1160.0,"line":900.0,"parts":545.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.6+7DCT-AWD 尊贵","date":"2027/06/09","total":2676.0,"rd":400.0,"line":900.0,"parts":1376.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.6+7DCT-AWD 豪华","date":"2027/01/01","total":2605.0,"rd":1160.0,"line":900.0,"parts":545.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J6","code":"T13J","config":"1.6+7DCT-AWD 豪华","date":"2027/06/09","total":2651.0,"rd":400.0,"line":900.0,"parts":1351.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY","config":"1.6+7DCT-AWD 高-豪华","date":"2027/01/01","total":2602.5,"rd":1160.0,"line":900.0,"parts":542.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY","config":"1.6+7DCT-AWD 高-豪华","date":"2027/06/09","total":2613.0,"rd":400.0,"line":900.0,"parts":1313.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-AWD 高-尊贵","date":"2027/01/01","total":2602.5,"rd":1160.0,"line":900.0,"parts":542.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-AWD 高-尊贵","date":"2027/06/09","total":2638.0,"rd":400.0,"line":900.0,"parts":1338.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-FWD 尊贵","date":"2027/01/01","total":2602.5,"rd":1160.0,"line":900.0,"parts":542.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-FWD 尊贵","date":"2027/06/09","total":2738.0,"rd":400.0,"line":900.0,"parts":1438.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-FWD 舒适","date":"2027/01/01","total":2602.5,"rd":1160.0,"line":900.0,"parts":542.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J7","code":"T1EJ MY（一档）","config":"1.6+7DCT-FWD 舒适","date":"2027/06/09","total":2638.0,"rd":400.0,"line":900.0,"parts":1338.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 矢量","date":"2027/01/01","total":2621.5,"rd":1160.0,"line":900.0,"parts":561.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 矢量","date":"2027/06/09","total":2590.0,"rd":400.0,"line":900.0,"parts":1290.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 舒适","date":"2027/01/01","total":2621.5,"rd":1160.0,"line":900.0,"parts":561.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 舒适","date":"2027/06/09","total":2590.0,"rd":400.0,"line":900.0,"parts":1290.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 豪华","date":"2027/01/01","total":2621.5,"rd":1160.0,"line":900.0,"parts":561.5,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8","code":"T26-换标","config":"2.0+7DCT-AWD 豪华","date":"2027/06/09","total":2590.0,"rd":400.0,"line":900.0,"parts":1290.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"J8-P","code":"T26-P","config":"1.5+3DHT-AWD 尊贵","date":"2027/06/09","total":1620.0,"rd":400.0,"line":900.0,"parts":320.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"L4","code":"T13T","config":"1.5+6DCT-FWD 舒适","date":"2027/01/01","total":2728.0,"rd":1000.0,"line":900.0,"parts":828.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"L4","code":"T13T","config":"1.5+6DCT-FWD 舒适","date":"2027/05/01","total":2644.0,"rd":600.0,"line":900.0,"parts":1144.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"L4","code":"T13T","config":"1.5+6DCT-FWD 豪华","date":"2027/01/01","total":2728.0,"rd":1000.0,"line":900.0,"parts":828.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"L4","code":"T13T","config":"1.5+6DCT-FWD 豪华","date":"2027/05/01","total":2644.0,"rd":600.0,"line":900.0,"parts":1144.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"L8-R","code":"T1G-R","config":"1.5+DHT-FWD 尊贵","date":"2027/06/09","total":1619.0,"rd":400.0,"line":900.0,"parts":319.0,"category":"NEV","target":1500.0},{"factory":"AGM","model":"L8-R","code":"T1G-R","config":"1.5+DHT-FWD 豪华","date":"2027/06/09","total":1619.0,"rd":400.0,"line":900.0,"parts":319.0,"category":"NEV","target":1500.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 标准型黑","date":"2027/01/01","total":2629.0,"rd":1160.0,"line":900.0,"parts":569.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 标准型黑","date":"2027/06/09","total":2571.0,"rd":400.0,"line":900.0,"parts":1271.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 豪华型棕","date":"2027/01/01","total":2629.0,"rd":1160.0,"line":900.0,"parts":569.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 豪华型棕","date":"2027/06/09","total":2571.0,"rd":400.0,"line":900.0,"parts":1271.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 豪华型黑","date":"2027/01/01","total":2629.0,"rd":1160.0,"line":900.0,"parts":569.0,"category":"ICE","target":2567.0},{"factory":"AGM","model":"MX","code":"M32TFL3","config":"2.0+8AT-AWD 豪华型黑","date":"2027/06/09","total":2571.0,"rd":400.0,"line":900.0,"parts":1271.0,"category":"ICE","target":2567.0},{"factory":"AGS","model":"ET-R","code":"E0Y","config":"1.5+DHT-AWD 尊贵全黑","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET-R","code":"E0Y","config":"1.5+DHT-AWD 尊贵治愈棕","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET-R","code":"E0Y","config":"1.5+DHT-AWD 尊贵瓦青灰","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET-R","code":"E0Y","config":"1.5+DHT-AWD 尊贵黑化版","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET8-R","code":"E02","config":"1.5+DHT-AWD 尊贵全黑","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"ET8-R","code":"E02","config":"1.5+DHT-AWD 尊贵黑米","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGS","model":"V27-R","code":"S5D","config":"1.5+DHT-AWD 舒适黑灰","date":"2027/01/01","total":1554.0,"rd":1000.0,"line":0.0,"parts":554.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"ET-R","code":"E0Y-FL","config":"1.5+DHT-AWD 尊贵黑棕","date":"2027/05/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"ET-R","code":"E0Y-FL","config":"1.5+DHT-AWD 尊贵黑灰","date":"2027/04/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"ET-R","code":"E0Y-FL","config":"1.5+DHT-AWD 舒适黑黑","date":"2027/05/30","total":2198.0,"rd":750.0,"line":900.0,"parts":548.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"ET8-R","code":"E02","config":"1.5+DHT-AWD 尊贵黑米","date":"2027/06/30","total":2723.0,"rd":750.0,"line":900.0,"parts":1073.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V25-R","code":"S59D","config":"1.5+DHT-AWD 尊贵黑棕","date":"2027/05/30","total":2723.0,"rd":750.0,"line":900.0,"parts":1073.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V25-R","code":"S59D","config":"1.5+DHT-AWD 尊贵黑黑","date":"2027/05/30","total":2723.0,"rd":750.0,"line":900.0,"parts":1073.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V25-R","code":"S59D","config":"1.5+DHT-AWD 舒适黑黑","date":"2027/06/30","total":2723.0,"rd":750.0,"line":900.0,"parts":1073.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V27-R","code":"S5D","config":"1.5+DHT-AWD 豪华黑棕","date":"2027/03/01","total":2723.0,"rd":750.0,"line":900.0,"parts":1073.0,"category":"NEV","target":1500.0},{"factory":"AGN","model":"V27-R","code":"S5D","config":"1.5+DHT-AWD 豪华黑灰","date":"2027/03/01","total":2723.0,"rd":750.0,"line":900.0,"parts":1073.0,"category":"NEV","target":1500.0}],"factories":["AGK","AGM","AGS","AGN"],"nodes":{"AGK":["2027/01/01","2027/03/12"],"AGM":["2027/01/01","2027/06/09"],"AGS":["2027/01/01","2027/05/01"],"AGN":["2027/03/01","2027/04/30","2027/05/30","2027/06/30"]},"latest":{"AGK":"2027/03/12","AGM":"2027/06/09","AGS":"2027/05/01","AGN":"2027/06/30"}};
+const GAP_PLAN_DATA = [{"factory":"AGK","model":"C5","configInclude":"舒适","configExclude":"","title":"C5 舒适版｜积分缺口应对","detail":"当前缺口：248分\n应对：\n1、舒适版1月、2月不生产\n2、GLONASS +22分\n3、BDM-开关控制 +28分\n4、被动安全 +40分\n—— 合计 +90分"},{"factory":"AGK","model":"C5","configInclude":"","configExclude":"舒适","title":"C5 其他版型｜积分缺口应对","detail":"当前缺口：64分\n应对：\n1、舒适版1月、2月不生产\n2、GLONASS +22分\n3、BDM-开关控制 +28分\n4、被动安全 +40分\n—— 合计 +90分"},{"factory":"AGK","model":"C7","configInclude":"","configExclude":"","title":"C7｜积分缺口应对","detail":"当前缺口：55分\n应对：\n发动机申请1.5系数 +130分"},{"factory":"AGK","model":"L6","configInclude":"AWD","configExclude":"","title":"L6 AWD版｜积分缺口应对","detail":"当前缺口：283分\nAWD版缺分\n应对：\n1、1月、2月不生产\n2、抢2月底开发完成\n被动安全 +265分、中涂 +10分、BDM-开关控制 +28分\n—— 合计 +303分"},{"factory":"AGK","model":"T8","configInclude":"AWD","configExclude":"","title":"T8 AWD版｜生产节奏与积分应对","detail":"当前缺口：286分，计划3月达到满分。\nAWD版型缺分，3月满分\n应对：\n结合订单1月、2月不生产，避免交报废税"},{"factory":"AGK","model":"T9","configInclude":"尊贵","configExclude":"","title":"T9 尊贵版｜积分缺口应对","detail":"当前缺口：274分，目标为尊贵版型满分。\n被动安全、GLONASS等件抢节点完成获取满分\n应对：\n3月10日前建储约1000台，满足销售需求"},{"factory":"AGK","model":"T9","configInclude":"豪华","configExclude":"","title":"T9 豪华版｜积分缺口应对","detail":"当前缺口：262分，主要受无ADAS配置限制。\n被动安全、GLONASS等件抢节点完成获取满分\n应对：\n3月10日前建储约1000台，满足销售需求"}];
 
 const PROJ_DATA = {
   "milestones": [
@@ -744,42 +872,58 @@ const PROJ_DATA = {
     {"label": "KD-OKTB", "progress": 100.0}
   ],
   "projects": [
-    {"project": "AGN-V27", "factory": "AGN", "progress": 29.0, "status": "进行中", "sop": "2027/03/30"},
+    {"project": "AGN-V27", "factory": "AGN", "progress": 37.0, "status": "进行中", "sop": "2027/03/30"},
     {"project": "AGN-E0YFL", "factory": "AGN", "progress": 29.0, "status": "进行中", "sop": "2027/04/30"},
     {"project": "AGN-V25", "factory": "AGN", "progress": 29.0, "status": "进行中", "sop": "2027/05/30"},
     {"project": "AGN-E02", "factory": "AGN", "progress": 29.0, "status": "进行中", "sop": "2027/06/30"},
     {"project": "AGN-G700", "factory": "AGN", "progress": 29.0, "status": "进行中", "sop": "2027/07/30"},
     {"project": "AGS-L4", "factory": "AGS", "progress": 98.5, "status": "进行中", "sop": "2026/08/20"},
-    {"project": "AGS-C4", "factory": "AGS", "progress": 76.5, "status": "进行中", "sop": "2026/10/20"},
+    {"project": "AGS-C4", "factory": "AGS", "progress": 92.0, "status": "进行中", "sop": "2026/10/20"},
     {"project": "AGS-QQ3", "factory": "AGS", "progress": 5.0, "status": "进行中", "sop": "TBD"},
-    {"project": "AGM-L8 REEV", "factory": "AGM", "progress": 24.5, "status": "进行中", "sop": "2027/01/30"},
     {"project": "AGM-T1EJFL", "factory": "AGM", "progress": 21.0, "status": "进行中", "sop": "2027/05/30"},
-    {"project": "AGK-T1Q REEV", "factory": "AGK", "progress": 7.5, "status": "进行中", "sop": "2027/03/30"},
-    {"project": "AGK-T28FL", "factory": "AGK", "progress": 24.0, "status": "进行中", "sop": "2027/06/30"},
+    {"project": "AGK-T1Q REEV", "factory": "AGK", "progress": 8.5, "status": "进行中", "sop": "2027/03/30"},
+    {"project": "AGK-T28FL", "factory": "AGK", "progress": 25.0, "status": "进行中", "sop": "2027/06/30"},
     {"project": "AGK-T1ED", "factory": "AGK", "progress": 28.0, "status": "进行中", "sop": "2027/10/30"},
     {"project": "AGM-A8", "factory": "AGM", "progress": 100.0, "status": "完成", "sop": "2026/06/30"},
     {"project": "AGM-MX", "factory": "AGM", "progress": 100.0, "status": "完成", "sop": "2026/05/15"},
     {"project": "AGK-T4L", "factory": "AGK", "progress": 100.0, "status": "完成", "sop": "2026/04/22"},
-    {"project": "AGK-L6", "factory": "AGK", "progress": 98.5, "status": "进行中", "sop": "2026/08/20"},
-    {"project": "AGS-E0Y DKD", "factory": "AGS", "progress": 98.5, "status": "进行中", "sop": "2026/05/20"},
-    {"project": "AGS-E02 DKD", "factory": "AGS", "progress": 98.5, "status": "进行中", "sop": "2026/07/20"},
-    {"project": "AGS-V27 DKD", "factory": "AGS", "progress": 98.5, "status": "进行中", "sop": "2026/06/20"}
+    {"project": "AGK-L6", "factory": "AGK", "progress": 100.0, "status": "完成", "sop": "2026/08/20"},
+    {"project": "AGS-E0Y DKD", "factory": "AGS", "progress": 100.0, "status": "完成", "sop": "2026/05/20"},
+    {"project": "AGS-E02 DKD", "factory": "AGS", "progress": 100.0, "status": "完成", "sop": "2026/07/20"},
+    {"project": "AGS-V27 DKD", "factory": "AGS", "progress": 100.0, "status": "完成", "sop": "2026/06/20"}
   ],
   "factoryOrder": ["AGK", "AGM", "AGS", "AGN"]
 };
 
 const SPECIAL_DATA = [
-  {"name": "发动机1.5", "progress": 66.5, "sop": "2026/10/20"},
-  {"name": "发动机1.6", "progress": 77.0, "sop": "2026/08/05"},
-  {"name": "发动机2.0", "progress": 29.5, "sop": "2027/12/30"},
-  {"name": "变速箱8AT", "progress": 33.0, "sop": "2027/09/30"},
-  {"name": "变速箱DCT", "progress": 23.0, "sop": "2027/09/30"},
-  {"name": "动力电池", "progress": 0.0, "sop": "TBD"},
-  {"name": "冲压30%-T4L", "progress": 40.5, "sop": "2027/03/10"},
-  {"name": "冲压30%-T7", "progress": 40.5, "sop": "2027/03/10"},
-  {"name": "冲压30%-T8", "progress": 40.5, "sop": "2027/03/10"},
-  {"name": "冲压30%-J7", "progress": 6.0, "sop": "2027/12/30"}
+  {"name": "发动机1.5", "progress": 79.5, "sop": "2026/10/20"},
+  {"name": "发动机1.6", "progress": 82.5, "sop": "2026/08/05"},
+  {"name": "发动机2.0", "progress": 33.0, "sop": "2027/12/30"},
+  {"name": "变速箱8AT", "progress": 31.0, "sop": "2027/09/30"},
+  {"name": "变速箱DCT", "progress": 31.0, "sop": "2027/09/30"},
+  {"name": "动力电池", "progress": 1.5, "sop": "2030/01/01"},
+  {"name": "冲压30%-T4L", "progress": 42.5, "sop": "2027/03/10"},
+  {"name": "冲压30%-T7", "progress": 42.5, "sop": "2027/03/10"},
+  {"name": "冲压30%-T8", "progress": 42.5, "sop": "2027/03/10"},
+  {"name": "冲压30%-J7", "progress": 6.5, "sop": "2027/12/30"}
 ];
+
+/* 关键节点：项目/专项页只把这两条画成“标准线”，其余节点保留浅线 */
+const KEY_MILESTONES = ['KDP5-2', 'KDP8'];
+const isKeyMilestone = m => KEY_MILESTONES.includes(m.label);
+
+/* ==================== 数字格式：全站统一 ==================== */
+const nf1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nfInt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+const nfPct = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const fmtScore = v => nf1.format(Number(v) || 0);
+const fmtInt = v => nfInt.format(Number(v) || 0);
+const fmtPct = v => nfPct.format(Number(v) || 0);
+const fmtGap = v => {
+  const x = Number(v) || 0;
+  return (x > 0 ? '+' : x < 0 ? '-' : '') + nf1.format(Math.abs(x));
+};
+const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /* ==================== 2. 全局状态与 Tab 切换函数 ==================== */
 let currentScoreFactory = "AGK";
@@ -823,18 +967,14 @@ function restoreState() {
 
 function toggleScoreSort() {
   scoreSortOn = !scoreSortOn;
-  const btn = document.getElementById('scoreSortBtn');
-  btn.classList.toggle('active', scoreSortOn);
-  btn.textContent = scoreSortOn ? '差额排序 ↑' : '差额排序';
+  document.getElementById('scoreSortBtn').classList.toggle('active', scoreSortOn);
   saveState();
   renderScore(false);
 }
 
 function toggleCompare() {
   compareOn = !compareOn;
-  const btn = document.getElementById('cmpToggleBtn');
-  btn.classList.toggle('active', compareOn);
-  btn.textContent = compareOn ? '对比上一节点' : '对比上一节点';
+  document.getElementById('cmpToggleBtn').classList.toggle('active', compareOn);
   saveState();
   renderScore(false);
 }
@@ -857,6 +997,13 @@ function setGapFilter(mode) {
   scoreCrossfade(() => renderScore());
 }
 
+function navKey(evt, tabId) {
+  if (evt.key === 'Enter' || evt.key === ' ' || evt.key === 'Spacebar') {
+    evt.preventDefault();
+    switchTab(tabId);
+  }
+}
+
 function switchTab(tabId) {
   if (document.getElementById(tabId).classList.contains('active')) return;
   const cur = document.querySelector('.tab-content.active');
@@ -872,8 +1019,13 @@ function switchTab(tabId) {
   setTimeout(() => {
     cur && cur.classList.remove('leaving');
     next.classList.add('active');
-    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.nav-item')[indexMap[tabId]].classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.remove('active');
+      el.setAttribute('aria-selected', 'false');
+    });
+    const navItem = document.querySelectorAll('.nav-item')[indexMap[tabId]];
+    navItem.classList.add('active');
+    navItem.setAttribute('aria-selected', 'true');
     // 逐行递增飞入延迟：卡片就位(0.2s)后每行错开 0.05s
     next.querySelectorAll('.score-row, .gantt-row').forEach((row, i) => {
       row.style.animationDelay = (0.26 + i * 0.05).toFixed(2) + 's';
@@ -933,12 +1085,14 @@ function positionGapTooltip(evt) {
 }
 
 function showGapTooltip(evt, row) {
-  const idx = Number(row?.dataset?.gapPlanIndex);
-  if (!Number.isInteger(idx) || idx < 0 || !GAP_PLAN_DATA[idx]) return;
   const tip = document.getElementById('gapPlanTooltip');
-  const plan = GAP_PLAN_DATA[idx];
-  tip.querySelector('.gap-plan-title').textContent = plan.title;
-  tip.querySelector('.gap-plan-detail').textContent = plan.detail;
+  if (!tip) return;
+  const idx = Number(row?.dataset?.gapPlanIndex);
+  const plan = Number.isInteger(idx) && idx >= 0 ? GAP_PLAN_DATA[idx] : null;
+  const title = plan ? plan.title : (row.dataset.rowTitle || '');
+  const detail = [row.dataset.breakdown || '', plan ? plan.detail : ''].filter(Boolean).join('\n\n');
+  tip.querySelector('.gap-plan-title').textContent = title;
+  tip.querySelector('.gap-plan-detail').textContent = detail;
   tip.style.display = 'block';
   tip.setAttribute('aria-hidden', 'false');
   positionGapTooltip(evt);
@@ -953,8 +1107,9 @@ function hideGapTooltip() {
 
 // 事件委托：筛选/排序重绘后仍有效；卡片随鼠标移动，并在视口边缘自动翻转。
 document.addEventListener('mousemove', evt => {
-  const row = evt.target.closest?.('#scoreRows .score-row[data-gap-plan-index]');
-  if (row) showGapTooltip(evt, row);
+  const plot = evt.target.closest?.('#scoreRows .score-plot');
+  const row = plot ? plot.closest('.score-row') : null;
+  if (row && row.dataset.breakdown) showGapTooltip(evt, row);
   else if (!evt.target.closest?.('#gapPlanTooltip')) hideGapTooltip();
 });
 document.addEventListener('mouseleave', hideGapTooltip);
@@ -1002,25 +1157,26 @@ function renderScore(animate) {
   const total = data.length;
   const hit = data.filter(r => r.total >= r.target).length;
   const miss = total - hit;
-  const avg = total ? (data.reduce((s, r) => s + r.total, 0) / total).toFixed(1) : 0;
+  const avg = total ? (data.reduce((s, r) => s + r.total, 0) / total) : 0;
 
   document.getElementById('scoreSummary').innerHTML = `
-    <div class="metric-card"><div class="k">评估车型配置数</div><div class="v" data-count="${total}">0</div><div class="s">厂区: ${currentScoreFactory} | 节点: ${currentScoreNode}</div></div>
-    <div class="metric-card"><div class="k">达标配置数</div><div class="v" style="color:var(--green);" data-count="${hit}">0</div><div class="s">达到或超过年度目标线</div></div>
-    <div class="metric-card"><div class="k">未达标配置数</div><div class="v" style="color:${miss>0?'var(--bad)':'var(--navy)'};" data-count="${miss}">0</div><div class="s">仍需补充零部件或产线积分</div></div>
-    <div class="metric-card"><div class="k">当前平均积分</div><div class="v" data-count="${avg}">0</div><div class="s">标准线: ICE 2567 / NEV 1500</div></div>
+    <div class="metric-card"><div class="k">评估车型配置数</div><div class="v" data-count="${total}">0</div></div>
+    <div class="metric-card"><div class="k">达标配置数</div><div class="v" style="color:var(--green);" data-count="${hit}">0</div></div>
+    <div class="metric-card"><div class="k">未达标配置数</div><div class="v" style="color:${miss>0?'var(--bad)':'var(--navy)'};" data-count="${miss}">0</div></div>
+    <div class="metric-card"><div class="k">当前平均积分</div><div class="v" data-count="${avg.toFixed(1)}" data-fmt="score">0</div></div>
   `;
-  // KPI 数字滚动：从旧值平滑滚动到新值（可裁剪为整数，平均分保留1位小数）
+  // KPI 数字滚动：滚动时用裸数字，结束时统一套格式（计数取整，积分 1 位小数）
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('#scoreSummary .v').forEach(el => {
-    if (reduceMotion || !isAnim) { el.textContent = el.dataset.count; return; }
-    const target = parseFloat(el.dataset.count);
-    const decimals = Number.isInteger(target) ? 0 : 1;
+    const isScore = el.dataset.fmt === 'score';
+    const target = parseFloat(el.dataset.count) || 0;
+    const final = isScore ? fmtScore(target) : fmtInt(target);
+    if (reduceMotion || !isAnim) { el.textContent = final; return; }
     const dur = 450, start = performance.now();
     (function tick(now) {
       const t = Math.min((now - start) / dur, 1);
       const ease = 1 - Math.pow(1 - t, 3);
-      el.textContent = (target * ease).toFixed(decimals);
+      el.textContent = t < 1 ? (isScore ? (target * ease).toFixed(1) : Math.round(target * ease)) : final;
       if (t < 1) requestAnimationFrame(tick);
     })(start);
   });
@@ -1029,8 +1185,8 @@ function renderScore(animate) {
   const scale = document.getElementById('scoreScale');
   scale.innerHTML = '';
   for (let i = 0; i <= maxVal; i += 1000) {
-    const pct = (i / maxVal * 100).toFixed(1);
-    scale.innerHTML += `<span class="tick" style="left:${pct}%">${i}</span>`;
+    const pct = (i / maxVal * 100).toFixed(2);
+    scale.innerHTML += `<span class="tick" style="left:${pct}%">${fmtInt(i)}</span>`;
   }
 
   const rowsBox = document.getElementById('scoreRows');
@@ -1040,27 +1196,26 @@ function renderScore(animate) {
     return;
   }
 
-  // 目标线按当前筛选结果动态绘制：单一类别显示一条；ICE/NEV 混合时显示两条并标注目标值。
+  // 目标线：单一类别一条；ICE/NEV 混合时两条并各自标注
   const targetTypes = [...new Map(data.map(r => [Number(r.target), { target: Number(r.target), category: String(r.category || '').toUpperCase() }])).values()]
     .sort((a, b) => a.target - b.target);
-  // 目标标签放在独立刻度栏上方；竖线只覆盖数据行，不侵入车型、配置及差额列。
-  const targetAxisLabels = targetTypes.map(t => {
+  scale.innerHTML += targetTypes.map(t => {
     const pct = Math.max(0, Math.min(1, t.target / maxVal));
-    const label = `${t.category.includes('NEV') ? 'NEV' : 'ICE'} ${t.target}`;
+    const label = `${t.category.includes('NEV') ? 'NEV' : 'ICE'} ${fmtInt(t.target)}`;
     return `<span class="score-targetline-label" style="left:${pct * 100}%;">${label}</span>`;
   }).join('');
-  scale.innerHTML += targetAxisLabels;
-  const targetLinesHtml = targetTypes.map(t => {
-    const pct = Math.max(0, Math.min(1, t.target / maxVal));
-    const left = `calc(400px + (100% - 560px) * ${pct})`;
-    return `<div class="score-targetline" style="left:${left};"></div>`;
-  }).join('');
+
+  // 纵向网格线与目标线：左侧固定列 130+260，右侧数值列 84+96
+  const PLOT_LEFT = 390, PLOT_RIGHT = 180;
+  const plotX = pct => `calc(${PLOT_LEFT}px + (100% - ${PLOT_LEFT + PLOT_RIGHT}px) * ${Math.max(0, Math.min(1, pct)).toFixed(4)})`;
+  let gridLinesHtml = '';
+  for (let i = 0; i <= maxVal; i += 1000) gridLinesHtml += `<div class="score-gridline" style="left:${plotX(i / maxVal)};"></div>`;
+  const targetLinesHtml = targetTypes.map(t => `<div class="score-targetline" style="left:${plotX(t.target / maxVal)};"></div>`).join('');
 
   rowsBox.innerHTML = data.map((r, i) => {
     const gap = r.total - r.target;
-    const gapClass = gap >= 0 ? 'color:var(--green);font-weight:700;' : 'color:var(--bad);font-weight:700;';
     const missClass = gap < 0 ? ' miss' : '';
-    const totalPct = (r.total / maxVal * 100).toFixed(1);
+    const totalPct = (r.total / maxVal * 100).toFixed(2);
     const rowDelay = (0.18 + i * 0.03).toFixed(2);
 
     // 节点对比微标注：与上一节点积分变化
@@ -1069,32 +1224,30 @@ function renderScore(animate) {
       const prev = prevNodeData(r);
       if (prev) {
         const d = r.total - prev.total;
-        if (d > 0) cmpHtml = `<span class="cmp up">▲${d}</span>`;
-        else if (d < 0) cmpHtml = `<span class="cmp down">▼${-d}</span>`;
+        if (d > 0) cmpHtml = `<span class="cmp up">▲${fmtScore(d)}</span>`;
+        else if (d < 0) cmpHtml = `<span class="cmp down">▼${fmtScore(-d)}</span>`;
         else cmpHtml = `<span class="cmp flat">—</span>`;
       }
     }
 
     const gapPlanIndex = findGapPlan(r);
     const planAttr = gapPlanIndex >= 0 ? ` data-gap-plan-index="${gapPlanIndex}"` : '';
+    const rowTitle = `${r.model} · ${r.config}`;
+    const breakdown = `研发 ${fmtScore(r.rd)}　产线 ${fmtScore(r.line)}　零部件 ${fmtScore(r.parts)}\n总分 ${fmtScore(r.total)}　目标 ${fmtScore(r.target)}　缺口 ${fmtGap(gap)}`;
     return `
-      <div class="score-row${missClass}"${planAttr} style="animation-delay:${rowDelay}s;">
-        <div style="padding:6px 12px; font-size:11.5px;"><b>${r.model}</b> <span style="font-size:9.5px;color:#888;">(${r.category})</span></div>
-        <div style="padding:6px 12px; font-size:10.5px; color:#475569;">${r.config}</div>
-        <div style="position:relative; height:100%; display:flex; align-items:center;">
-          <div class="score-plot" style="width:100%;">
-            <div class="score-bar" style="--bar-w:${totalPct}%; animation-delay:${rowDelay}s;">
-              <div class="score-segm rd" style="width:${(r.rd/r.total*100).toFixed(1)}%;">${r.rd}</div>
-              <div class="score-segm line" style="width:${(r.line/r.total*100).toFixed(1)}%;">${r.line}</div>
-              <div class="score-segm parts" style="width:${(r.parts/r.total*100).toFixed(1)}%;">${r.parts}</div>
-            </div>
-            <span class="score-total-label outside" style="left:${totalPct}%;">${r.total}</span>
-          </div>
+      <div class="score-row${missClass}"${planAttr} data-row-title="${escAttr(rowTitle)}" data-breakdown="${escAttr(breakdown)}" style="animation-delay:${rowDelay}s;">
+        <div class="score-model"><b>${r.model}</b> <span class="score-cat">(${r.category})</span></div>
+        <div class="score-config">${r.config}</div>
+        <div class="score-plot">
+          <div class="score-track"></div>
+          ${gap < 0 ? `<div class="score-deficit" style="left:${totalPct}%; width:${(Math.abs(gap) / maxVal * 100).toFixed(2)}%;"></div>` : ''}
+          <div class="score-bullet" style="--bar-w:${totalPct}%; animation-delay:${rowDelay}s;"></div>
         </div>
-        <div style="padding:6px 8px; font-size:10.5px; ${gapClass}">${gap >= 0 ? '+' + gap : gap}${cmpHtml}</div>
+        <div class="score-total">${fmtScore(r.total)}</div>
+        <div class="score-gap ${gap >= 0 ? 'pos' : 'neg'}">${fmtGap(gap)}${cmpHtml}</div>
       </div>
     `;
-  }).join('') + targetLinesHtml;
+  }).join('') + gridLinesHtml + targetLinesHtml;
 }
 
 /* ==================== 4. 项目进展渲染逻辑（彻底消除OKTB重叠） ==================== */
@@ -1113,22 +1266,22 @@ function renderProj() {
     : PROJ_DATA.projects.filter(p => p.factory === currentProjFactory);
 
   const total = list.length;
-  const kdp52 = list.filter(p => p.progress >= 65).length;
   const kdp8 = list.filter(p => p.progress >= 85).length;
+  const done = list.filter(p => p.progress >= 100).length;
   const risk = list.filter(p => p.status === "风险").length;
 
   document.getElementById('projSummary').innerHTML = `
-    <div class="metric-card"><div class="k">项目总数</div><div class="v">${total}</div><div class="s">包含四大厂区重点车型</div></div>
-    <div class="metric-card"><div class="k">已达 KDP5-2 节点</div><div class="v">${kdp52}</div><div class="s">进度达到或超过 65%</div></div>
-    <div class="metric-card"><div class="k">已达 KDP8 节点</div><div class="v" style="color:var(--green);">${kdp8}</div><div class="s">进度达到或超过 85%</div></div>
-    <div class="metric-card"><div class="k">异常风险预警</div><div class="v" style="color:${risk>0?'var(--bad)':'var(--navy)'};">${risk}</div><div class="s">需重点协调资源项目</div></div>
+    <div class="metric-card"><div class="k">项目总数</div><div class="v">${total}</div></div>
+    <div class="metric-card"><div class="k">已达 KDP8 节点</div><div class="v" style="color:var(--green);">${kdp8}</div><div class="s">其中 ${done} 项已完成</div></div>
+    <div class="metric-card"><div class="k">未达 KDP8 节点</div><div class="v">${total - kdp8}</div><div class="s">需重点跟踪</div></div>
+    <div class="metric-card"><div class="k">异常风险预警</div><div class="v" style="color:${risk>0?'var(--bad)':'var(--navy)'};">${risk}</div></div>
   `;
 
   const scale = document.getElementById('projScale');
   scale.innerHTML = PROJ_DATA.milestones.map(m => `
-    <div class="tick" style="left:${m.progress}%;">
+    <div class="tick${isKeyMilestone(m) ? ' key' : ''}" style="left:${m.progress}%;">
       <b>${m.label}</b>
-      <span>${m.progress}%</span>
+      <span>${fmtPct(m.progress)}%</span>
     </div>
   `).join('');
 
@@ -1138,23 +1291,26 @@ function renderProj() {
   rowsBox.innerHTML = factoryList.map(f => {
     const ps = list.filter(p => p.factory === f);
     if (!ps.length) return '';
+    // 工厂块不变，块内进行中在前、已完成在后（同组保持数据源顺序）
+    const ordered = ps.slice().sort((a, b) => (a.progress >= 100 ? 1 : 0) - (b.progress >= 100 ? 1 : 0));
     return `
       <div class="factory-block">
         <div class="factory-head">${f}</div>
-        ${ps.map(p => {
+        ${ordered.map(p => {
           const modelName = p.project.replace(/^[^-]+-/, '');
           const pct = Math.min(100, Math.max(0, p.progress));
+          const done = p.progress >= 100;
           return `
-            <div class="gantt-row">
-              <div style="padding:8px 12px; font-weight:700; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${modelName}">${modelName}</div>
+            <div class="gantt-row${done ? ' done' : ''}">
+              <div style="padding:8px 12px; font-weight:700; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${modelName}">${done ? '<span class="done-check">✓</span>' : ''}${modelName}</div>
               <div style="padding:8px 8px; font-size:11px; color:#64748B;">${p.sop}</div>
               <div class="gantt-plot">
-                ${PROJ_DATA.milestones.map(m => `<span class="milestone-line" style="left:${m.progress}%;"></span>`).join('')}
+                ${PROJ_DATA.milestones.map(m => `<span class="milestone-line${isKeyMilestone(m) ? ' key' : ''}" style="left:${m.progress}%;"></span>`).join('')}
                 <div class="gantt-track"></div>
-                <div class="gantt-bar" style="width:${pct}%;">
-                  ${pct >= 5 ? `<span class="gantt-val in-bar">${p.progress}%</span>` : ''}
+                <div class="gantt-bar${done ? ' done' : ''}" style="width:${pct}%;">
+                  ${pct >= 5 ? `<span class="gantt-val in-bar${done ? ' done' : ''}">${fmtPct(p.progress)}%</span>` : ''}
                 </div>
-                ${pct < 5 ? `<span class="gantt-val out-bar" style="left:6px;">${p.progress}%</span>` : ''}
+                ${pct < 5 ? `<span class="gantt-val out-bar" style="left:6px;">${fmtPct(p.progress)}%</span>` : ''}
               </div>
               <div style="padding:8px 8px;"><span class="status-tag ${p.status}">${p.status}</span></div>
             </div>
@@ -1169,9 +1325,9 @@ function renderProj() {
 function renderSpecial() {
   const scale = document.getElementById('specialScale');
   scale.innerHTML = PROJ_DATA.milestones.map(m => `
-    <div class="tick" style="left:${m.progress}%;">
+    <div class="tick${isKeyMilestone(m) ? ' key' : ''}" style="left:${m.progress}%;">
       <b>${m.label}</b>
-      <span>${m.progress}%</span>
+      <span>${fmtPct(m.progress)}%</span>
     </div>
   `).join('');
 
@@ -1182,12 +1338,12 @@ function renderSpecial() {
       <div style="padding:8px 12px; font-weight:700; font-size:11.5px; color:var(--navy);">${s.name}</div>
       <div style="padding:8px 8px; font-size:11px; color:#64748B;">${s.sop}</div>
       <div class="gantt-plot">
-        ${PROJ_DATA.milestones.map(m => `<span class="milestone-line" style="left:${m.progress}%;"></span>`).join('')}
+        ${PROJ_DATA.milestones.map(m => `<span class="milestone-line${isKeyMilestone(m) ? ' key' : ''}" style="left:${m.progress}%;"></span>`).join('')}
         <div class="gantt-track"></div>
         <div class="gantt-bar" style="width:${pct}%;">
-          ${pct >= 5 ? `<span class="gantt-val in-bar">${s.progress}%</span>` : ''}
+          ${pct >= 5 ? `<span class="gantt-val in-bar">${fmtPct(s.progress)}%</span>` : ''}
         </div>
-        ${pct < 5 ? `<span class="gantt-val out-bar" style="left:6px;">${s.progress}%</span>` : ''}
+        ${pct < 5 ? `<span class="gantt-val out-bar" style="left:6px;">${fmtPct(s.progress)}%</span>` : ''}
       </div>
       <div style="padding:8px 8px;"><span class="status-tag ${s.progress >= 80 ? '完成' : (s.progress > 0 ? '进行中' : '未开始')}">${s.progress >= 80 ? '阶段完成' : (s.progress > 0 ? '进行中' : '未开始')}</span></div>
     </div>
@@ -1207,11 +1363,7 @@ function initializeDashboard() {
   compareOn = false;
   currentProjFactory = 'ALL';
 
-  const sortBtn = document.getElementById('scoreSortBtn');
-  if (sortBtn) {
-    sortBtn.classList.remove('active');
-    sortBtn.textContent = '差额排序';
-  }
+  document.getElementById('scoreSortBtn')?.classList.remove('active');
   document.getElementById('cmpToggleBtn')?.classList.remove('active');
 
   // 首先同步渲染积分页，并禁用首屏行/柱动画，避免用户等待逐行动画。
