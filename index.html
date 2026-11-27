@@ -301,7 +301,6 @@
   .metric-card:last-child { border-right: 0; }
   .metric-card .k { font-size: 10.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.03em; }
   .metric-card .v { font-size: 18px; font-weight: 700; color: var(--navy); margin-top: 4px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-  .metric-card .s { margin-top: 2px; font-size: 10px; font-weight: 600; color: #64748B; letter-spacing: 0.02em; }
 
   /* 状态标识 */
   .status-tag {
@@ -574,10 +573,10 @@
           <span class="filter-label">工厂</span>
           <div class="seg-btn-group" id="projFactoryGroup">
             <button class="active" onclick="setProjFactory('ALL')">全部</button>
+            <button onclick="setProjFactory('AGN')">AGN</button>
             <button onclick="setProjFactory('AGK')">AGK</button>
             <button onclick="setProjFactory('AGM')">AGM</button>
             <button onclick="setProjFactory('AGS')">AGS</button>
-            <button onclick="setProjFactory('AGN')">AGN</button>
           </div>
         </div>
       </div>
@@ -872,7 +871,7 @@ const PROJ_DATA = {
     {"label": "KD-OKTB", "progress": 100.0}
   ],
   "projects": [
-    {"project": "AGN-V27", "factory": "AGN", "progress": 37.0, "status": "进行中", "sop": "2027/03/30"},
+    {"project": "AGN-V27", "factory": "AGN", "progress": 53.0, "status": "进行中", "sop": "2027/03/01"},
     {"project": "AGN-E0YFL", "factory": "AGN", "progress": 29.0, "status": "进行中", "sop": "2027/04/30"},
     {"project": "AGN-V25", "factory": "AGN", "progress": 29.0, "status": "进行中", "sop": "2027/05/30"},
     {"project": "AGN-E02", "factory": "AGN", "progress": 29.0, "status": "进行中", "sop": "2027/06/30"},
@@ -907,6 +906,14 @@ const SPECIAL_DATA = [
   {"name": "冲压30%-T8", "progress": 42.5, "sop": "2027/03/10"},
   {"name": "冲压30%-J7", "progress": 6.5, "sop": "2027/12/30"}
 ];
+
+/* 项目页工厂顺序：领导关注的工厂排最前，其余保持原顺序（板块不变，块内规则不变） */
+const PROJ_FACTORY_PRIORITY = ['AGN'];
+const projFactoryOrder = () => {
+  const all = PROJ_DATA.factoryOrder;
+  const first = PROJ_FACTORY_PRIORITY.filter(f => all.includes(f));
+  return first.concat(all.filter(f => !first.includes(f)));
+};
 
 /* 关键节点：项目/专项页只把这两条画成“标准线”，其余节点保留浅线 */
 const KEY_MILESTONES = ['KDP5-2', 'KDP8'];
@@ -1267,13 +1274,12 @@ function renderProj() {
 
   const total = list.length;
   const kdp8 = list.filter(p => p.progress >= 85).length;
-  const done = list.filter(p => p.progress >= 100).length;
   const risk = list.filter(p => p.status === "风险").length;
 
   document.getElementById('projSummary').innerHTML = `
     <div class="metric-card"><div class="k">项目总数</div><div class="v">${total}</div></div>
-    <div class="metric-card"><div class="k">已达 KDP8 节点</div><div class="v" style="color:var(--green);">${kdp8}</div><div class="s">其中 ${done} 项已完成</div></div>
-    <div class="metric-card"><div class="k">未达 KDP8 节点</div><div class="v">${total - kdp8}</div><div class="s">需重点跟踪</div></div>
+    <div class="metric-card"><div class="k">已达 KDP8 节点</div><div class="v" style="color:var(--green);">${kdp8}</div></div>
+    <div class="metric-card"><div class="k">未达 KDP8 节点</div><div class="v">${total - kdp8}</div></div>
     <div class="metric-card"><div class="k">异常风险预警</div><div class="v" style="color:${risk>0?'var(--bad)':'var(--navy)'};">${risk}</div></div>
   `;
 
@@ -1286,7 +1292,7 @@ function renderProj() {
   `).join('');
 
   const rowsBox = document.getElementById('projRows');
-  const factoryList = currentProjFactory === "ALL" ? PROJ_DATA.factoryOrder : [currentProjFactory];
+  const factoryList = currentProjFactory === "ALL" ? projFactoryOrder() : [currentProjFactory];
 
   rowsBox.innerHTML = factoryList.map(f => {
     const ps = list.filter(p => p.factory === f);
